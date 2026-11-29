@@ -19,7 +19,7 @@ jobs:
       - name: Verify complete offline numerical matrix
         run: python evidence/batch_verify.py
       - name: Run tests
-        run: python -m unittest discover -s tests
+        run: python -m pytest -o addopts='' -q
         # Deterministic: unit + AppTest integration + independent-reference tests use
         # synthetic/mocked/sanitized inputs. No SEC_USER_AGENT, no live network, no paid APIs.
 

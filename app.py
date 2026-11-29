@@ -1227,7 +1227,7 @@ def render_evidence_forecast(result):
 
     for i, p in enumerate(proposals):
         with st.container(border=True):
-            st.markdown(f"**{p['driver']}** · original {fmt(p.get("original"))} → "
+            st.markdown(f"**{p['driver']}** · original {fmt(p.get('original'))} → "
                         f"proposed {p.get('proposed')} ({p.get('kind')})")
             st.caption(f"Source: {p.get('source')} · {p.get('filing_date')} · {p.get('justification')}")
             st.caption(f"Horizon: {p.get('horizon')} · Uncertainty: {p.get('uncertainty')}")
