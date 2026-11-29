@@ -1,0 +1,11 @@
+dataset,ticker,extraction,debt_available,net_debt,total_debt,shares,balance_sheet_asof,forecast_history
+original,PFE,ok,True,60777000000.0,62601000000.0,5699853733.0,2026-09-27,fail (ValueError)
+original,INTC,debt_blocked,False,,,5315000000.0,2026-09-26,ok (6y)
+original,DE,debt_blocked,False,,,269625412.0,2026-08-02,ok (6y)
+original,PEP,debt_blocked,False,,,1362741092.0,2026-09-05,ok (6y)
+original,CSCO,debt_blocked,False,,,3942448184.0,2026-10-24,ok (6y)
+new,MMM,ok,True,10162000000.0,14997000000.0,516729574.0,2026-09-30,ok (6y)
+new,BA,debt_blocked,False,,,792449940.0,2026-09-30,ok (6y)
+new,GE,ok,True,10562000000.0,19326000000.0,1033351921.0,2026-09-30,ok (6y)
+new,HON,ok,True,10899000000.0,16593000000.0,317358518.0,2026-09-30,ok (4y)
+new,LMT,ok,True,14538000000.0,20498000000.0,231004640.0,2026-09-27,ok (6y)

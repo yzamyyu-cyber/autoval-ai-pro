@@ -196,11 +196,15 @@ class DebtReconciliationTests(unittest.TestCase):
         out = get_sec_financials("MOCK", "Example example@example.com")
         self.assertEqual(out["diluted_shares"], 711_000_000.0)
 
-    def test_missing_long_term_debt_raises(self):
+    def test_missing_long_term_debt_blocks_instead_of_raises(self):
         facts = self._facts()
         facts["facts"]["us-gaap"].pop("LongTermDebtNoncurrent")
-        with self.assertRaisesRegex(ValueError, "not reported at cash reporting date"):
-            self._get(facts)
+        out = self._get(facts)
+        # Missing noncurrent LT debt is a recoverable "blocked" state, not a hard failure.
+        self.assertFalse(out["debt_available"])
+        self.assertIsNone(out["net_debt"])
+        self.assertIsNone(out["total_debt"])
+        self.assertTrue(any(e.get("status") == "absent" for e in out["source"]["excluded_debt_tags"]))
 
     def test_no_double_counting_same_period_filings(self):
         # Same tag reported in two filings at one period end: only the freshest is used.
@@ -391,6 +395,20 @@ class InvestmentFactsTests(unittest.TestCase):
         rec = out["source"]["annual_records"][-1]
         self.assertEqual(rec["interest_addback"], 10)
         self.assertEqual(rec["interest_addback_note"], "cash interest paid")
+
+    @patch("autoval.sec.fetch_json")
+    def test_cash_interest_only_does_not_crash(self, fetch):
+        # BA/HON-style: no interest-EXPENSE tag, only cash interest paid (InterestPaidNet).
+        # `interest` is empty so `interest_series` falls back to cash interest; the record
+        # builder must use `.get` (not index) on the empty `interest` map.
+        x = fixture()
+        x["facts"]["us-gaap"].pop("InterestExpenseNonoperating")
+        ends = ["2023-12-31", "2024-12-31", "2025-12-31"]
+        x["facts"]["us-gaap"]["InterestPaidNet"] = {"units": {"USD": [annual(10, e) for e in ends]}}
+        fetch.side_effect = [{"0": {"ticker": "MOCK", "cik_str": 123, "title": "Mock Company"}}, x]
+        out = get_sec_financials("MOCK", "Example example@example.com")
+        self.assertTrue(out["fcff_history"])
+        self.assertIsNone(out["source"]["annual_records"][-1]["interest"])
 
 
 class SecExtractionReliabilityTests(unittest.TestCase):

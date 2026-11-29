@@ -5,7 +5,7 @@ import unittest
 from tests.provider_fixture import build_from_fixture
 from autoval.research import (build_report, render_tables, validate_report, _evidence_map,
                               research_cache_key, validate_research_cache_match, deterministic_answer,
-                              answer_question, validate_answer_claims)
+                              answer_question, validate_answer_claims, snapshot_fingerprint)
 
 
 def _sections(text="narrative"):
@@ -112,6 +112,18 @@ class ResearchAppTests(unittest.TestCase):
         text = "\n".join(str(s.value) for s in app.subheader)
         self.assertIn("AI Research Analyst", text)
 
+    def test_public_legacy_markdown_never_claims_snapshot_match(self):
+        from unittest.mock import MagicMock, patch
+        import app
+        ui = MagicMock()
+        ui.selectbox.return_value = "research_report_nvda.md"
+        with patch.object(app, "st", ui):
+            app._render_cached_research_demo({"ticker": "NVDA", "valuation_basis": "ttm"})
+        self.assertIn("No snapshot-verified", ui.info.call_args.args[0])
+        self.assertIn("not the current valuation snapshot", ui.warning.call_args.args[0])
+        self.assertIn("Historical report", ui.expander.call_args.args[0])
+        self.assertNotIn("matching snapshot", str(ui.mock_calls))
+
     def test_cache_key_changes_on_basis_switch(self):
         r = self._r()
         r["valuation_basis"] = "annual"
@@ -127,6 +139,22 @@ class ResearchAppTests(unittest.TestCase):
         k2 = dict(k1)
         k2["drivers"] = dict(k1["drivers"]); k2["drivers"]["capex_ratio"] = 0.99
         self.assertFalse(validate_research_cache_match(k1, k2))
+
+    def test_fingerprint_changes_on_sensitivity_change(self):
+        r = self._r()
+        f1 = snapshot_fingerprint(r)
+        r2 = self._r()
+        sens = r2["analysis"].get("sensitivity")
+        self.assertTrue(sens, "fixture must have a sensitivity grid")
+        r2["analysis"]["sensitivity"] = [dict(s) for s in sens]
+        r2["analysis"]["sensitivity"][0]["intrinsic_per_share_usd"] = 999.0
+        self.assertNotEqual(f1, snapshot_fingerprint(r2))
+
+    def test_fingerprint_differs_annual_vs_ttm(self):
+        from app import apply_basis
+        r = self._r()
+        r_ttm = apply_basis(r, "ttm")
+        self.assertNotEqual(snapshot_fingerprint(r), snapshot_fingerprint(r_ttm))
 
     def test_deterministic_answer(self):
         r = self._r()

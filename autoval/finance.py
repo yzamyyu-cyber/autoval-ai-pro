@@ -352,6 +352,20 @@ def analyze_driver_valuation(stock: dict, history: dict, wacc: float | None = No
         ttm["multistage"]["roic_sensitivity"] = multistage_roic_sensitivity(
             ttm_forecasts, discount_rate, terminal["base"], net_debt, shares, case="base")
         ttm["multistage"]["assumptions"] = dict(multistage["assumptions"])
+        # TTM WACC × terminal-growth sensitivity grid (mirrors the annual grid below, but on
+        # the TTM FCFF stream) so the sensitivity centre stays consistent with the TTM basis.
+        ttm["sensitivity"] = []
+        if wacc is not None:
+            ttm_stream = [r["fcff"] for r in ttm_forecasts["base"]["rows"]]
+            for tg in (0.015, 0.020, 0.025):
+                for wv in (round(max(0.02, wacc + d), 6) for d in (-0.015, -0.010, 0.0, 0.010, 0.015)):
+                    if wv <= tg:
+                        continue
+                    dd = dcf_from_fcff(ttm_stream, shares, net_debt, wv, tg)
+                    ttm["sensitivity"].append({"wacc": wv, "terminal_growth": tg,
+                                               "intrinsic_per_share_usd": dd["intrinsic_per_share_usd"]})
+        # TTM capex sensitivity is intentionally omitted: the persistent-high-CapEx case is
+        # defined at the FY level (capex_stats) and is not a TTM-period concept.
 
     bridge = None
     total_debt = stock.get("total_debt")

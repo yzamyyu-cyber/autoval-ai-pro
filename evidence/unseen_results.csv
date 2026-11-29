@@ -1,0 +1,6 @@
+ticker,extraction,debt_available,net_debt,total_debt,forecast_history,notes
+MRK,ok,True,44250000000.0,53800000000.0,fail (ValueError),No finance-lease liability reported at the cash reporting date; treated as zero (disclosed)
+ABBV,ok,True,70129000000.0,80903000000.0,ok (6y),"Finance-lease liability last reported 2025-12-31 = 41,000,000 (not at cash date 2026-09-30); treated as zero — unresolved material lease definition"
+CVX,debt_blocked,False,,,fail (ValueError),Noncurrent long-term debt not reported at cash reporting date 2026-09-30 with any supported tag; debt reconciliation unavailable (recover from the original filing).; Finance-lease liability last repor
+TMO,debt_blocked,False,,,ok (6y),"Short-term borrowings (ShortTermBorrowings) last reported 2018-12-31 with nonzero value 693,000,000 but not at cash date 2026-09-26; debt reconciliation unavailable; Finance-lease liability already in"
+VZ,debt_blocked,False,,,ok (6y),"Short-term borrowings (ShortTermBorrowings) last reported 2025-12-31 with nonzero value 441,000,000 but not at cash date 2026-09-30; debt reconciliation unavailable; Finance-lease liability last repor"

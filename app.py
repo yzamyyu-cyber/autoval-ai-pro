@@ -57,6 +57,9 @@ def apply_basis(result, basis):
         new_analysis["scenarios"] = {c: ttm[c] for c in CASES}
         new_analysis["forecast"] = ttm.get("forecast", analysis.get("forecast"))
         new_analysis["multistage"] = ttm.get("multistage", analysis.get("multistage"))
+        # The WACC × terminal-growth sensitivity grid must follow the basis so the sensitivity
+        # centre matches the TTM base-case DCF. (CapEx sensitivity remains FY-level by design.)
+        new_analysis["sensitivity"] = ttm.get("sensitivity") or []  # never fall back to FY
         new_analysis["valuation_basis"] = "ttm"
         # NOTE: `financial_asof` intentionally NOT overwritten — it remains the latest
         # completed fiscal year. The TTM period is exposed separately via
@@ -1065,7 +1068,7 @@ def render_research(result):
     llm_ready = recon_llm.is_configured()
     if not llm_ready:
         st.warning("Live AI report generation requires an API key (not configured). "
-                   "A cached AI research demonstration is shown below.")
+                   "Historical AI research demonstrations are available below; they are not live reports.")
         _render_cached_research_demo(result)
         return
 
@@ -1255,34 +1258,23 @@ def render_evidence_forecast(result):
 
 
 def _render_cached_research_demo(result):
-    """Show a cached AI research report (no API key required) for the demo companies."""
-    from pathlib import Path
+    """Legacy Markdown reports have no verified snapshot identity; show as historical only."""
     ticker = (result.get("ticker") or "").lower()
-    # exact-match active report only (no cross-company fallback)
-    exact = [f"research_report_{ticker}.md"]
-    found = None
-    for name in exact:
-        p = ROOT / "evidence" / name
-        if p.exists():
-            found = p
-            break
-    if found:
-        st.info(f"Cached AI research (matching snapshot): `{found.name}`")
-        with st.expander("Cached AI research report (Markdown)"):
-            st.markdown(found.read_text(encoding="utf-8"))
-        return
-    # no exact match -> separate, clearly-labelled historical library
-    evid = ROOT / "evidence"
-    library = sorted(evid.glob("research_report_*.md"))
+    st.info("No snapshot-verified cached AI research report is available for this analysis. "
+            "The deterministic answers above use the selected snapshot.")
+    library = sorted((ROOT / "evidence").glob("research_report_*.md"))
     if not library:
-        st.info("No cached AI research report is available for this company.")
         return
-    choice = st.selectbox("Historical research library", [p.name for p in library],
-                          key="research_library_ui")
-    st.warning("This is a separate historical case study — it may belong to a different "
-               "company and does NOT represent this analysis.")
+    names = [p.name for p in library]
+    preferred = f"research_report_{ticker}.md"
+    choice = st.selectbox("Historical research library", names,
+                          index=names.index(preferred) if preferred in names else 0,
+                          key=f"research_library_ui_{ticker}")
+    st.warning("Historical AI research example — not the current valuation snapshot. "
+               "Ticker, date, valuation basis and assumptions may differ, even for the same company. "
+               "Do not use these archived values as current results.")
     with st.expander(f"Historical report: {choice}"):
-        st.markdown((evid / choice).read_text(encoding="utf-8"))
+        st.markdown((ROOT / "evidence" / choice).read_text(encoding="utf-8"))
 
 
 def render_industry_peers(result):

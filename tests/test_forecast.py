@@ -158,7 +158,7 @@ class RetrieveHistoryTests(unittest.TestCase):
         u["OperatingIncomeLoss"] = {"units": {"USD": [annual(20, "2026-12-31")]}}
         u["PaymentsToAcquirePropertyPlantAndEquipment"] = {"units": {"USD": [annual(10, "2026-12-31")]}}
         fetch.side_effect = [x]
-        with self.assertRaisesRegex(ValueError, "at least 2 years"):
+        with self.assertRaisesRegex(ValueError, "matched years"):
             retrieve_history("MOCK", "Example example@example.com")
 
     @patch("autoval.forecast_data.fetch_json")

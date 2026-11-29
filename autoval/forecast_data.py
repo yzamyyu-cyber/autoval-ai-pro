@@ -93,9 +93,16 @@ def retrieve_history(ticker: str, user_agent: str) -> dict:
         op_v = op_v[-6:]
         cx_v = cx_v[-6:]
     if len(years) < 2:
+        # Diagnostic: report each series' coverage so the failure is actionable (which tag
+        # migrated / which fiscal years are missing), not just "0 matched years".
+        def _cov(series):
+            ys = sorted(series) if series else []
+            return f"{len(ys)}y (latest {ys[-1] if ys else 'none'})"
         raise ValueError(
-            f"Insufficient annual financial history for {ticker} ({len(years)} matched years); "
-            f"driver forecast requires at least 2 years of revenue/operating income/capex.")
+            f"Insufficient annual financial history for {ticker} "
+            f"(matched {len(years)}y; revenue {_cov(revenue)}, operating income {_cov(opinc)}, "
+            f"capex {_cov(econ_capex)}); driver forecast requires >=2 matched years of "
+            f"revenue/operating income/capex.")
 
     # D&A: accounting-aware resolver — prefer consolidated total-D&A, else reconstruct
     # from complete, non-overlapping components; never substitute lease amortization alone.

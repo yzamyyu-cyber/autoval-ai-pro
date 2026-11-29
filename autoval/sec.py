@@ -245,10 +245,19 @@ def get_sec_financials(ticker: str, user_agent: str) -> dict:
             int_addback = cash_interest[end]["value"] if end in cash_interest else interest_series[end]["value"]
             int_addback_note = ("cash interest paid" if end in cash_interest
                                 else "interest expense (proxy; cash interest paid unavailable)")
-            cf = fcff_from_us_gaap_cashflows(cfo[end]["value"], capex[end]["value"], int_addback, tr)
+            try:
+                cf = fcff_from_us_gaap_cashflows(cfo[end]["value"], capex[end]["value"], int_addback, tr)
+            except ValueError as exc:
+                # A single non-positive/negative capex or interest year (asset disposals,
+                # net interest income) must not abort the whole extraction — skip that year
+                # with a diagnostic. The driver forecast (retrieve_history) is unaffected.
+                if fcff_warning is None:
+                    fcff_warning = ""
+                fcff_warning += (f"FCFF cross-check skipped {end}: {exc}. ")
+                continue
             hist.append({"year_end": end, "fcff_usd": cf})
             records.append({"year_end": end, "cfo": cfo[end], "capex": capex[end],
-                            "interest": interest[end], "cash_interest": cash_interest.get(end),
+                            "interest": interest.get(end), "cash_interest": cash_interest.get(end),
                             "interest_addback": int_addback, "interest_addback_note": int_addback_note,
                             "tax": taxes.get(end),
                             "pretax": pretax.get(end), "tax_rate": tr, "tax_rate_note": tax_note,
@@ -296,12 +305,17 @@ def get_sec_financials(ticker: str, user_agent: str) -> dict:
             ("LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations", "LongTermDebt",
              "LongTermNotesAndLoans", "ConvertibleLongTermNotesPayable", "LongTermNotesPayable"), asof)
         if long_debt is None:
-            raise ValueError(
-                f"Noncurrent long-term debt not reported at cash reporting date {asof}; manual reconciliation required")
-        total_debt_tag = long_debt["tag"] == "LongTermDebt"
-        assumptions = []
-        excluded = []
-        debt_blocked = False
+            # Recoverable: mark debt blocked with a diagnostic (no value substituted). The AI
+            # reconciliation agent retrieves the figure from the original filing.
+            total_debt_tag = False
+            assumptions = [f"Noncurrent long-term debt not reported at cash reporting date {asof} with any supported tag; debt reconciliation unavailable (recover from the original filing)."]
+            excluded = [{"tag": "LongTermDebtNoncurrent", "status": "absent", "value_used": None}]
+            debt_blocked = True
+        else:
+            total_debt_tag = long_debt["tag"] == "LongTermDebt"
+            assumptions = []
+            excluded = []
+            debt_blocked = False
 
         def debt_component(label, tags, included_in_total=False):
             nonlocal debt_blocked
@@ -351,14 +365,18 @@ def get_sec_financials(ticker: str, user_agent: str) -> dict:
             debt_blocked = True
             return None, 0.0
 
-        short_debt, short_val = debt_component("Short-term borrowings", ("ShortTermBorrowings", "CommercialPaper", "NotesAndLoansPayable"))
-        current_debt, current_val = debt_component("Current portion of long-term debt", ("LongTermDebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent", "NotesPayableCurrent", "DebtCurrent", "ConvertibleDebtCurrent"), included_in_total=total_debt_tag)
+        if not debt_blocked:
+            short_debt, short_val = debt_component("Short-term borrowings", ("ShortTermBorrowings", "CommercialPaper", "NotesAndLoansPayable"))
+            current_debt, current_val = debt_component("Current portion of long-term debt", ("LongTermDebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent", "NotesPayableCurrent", "DebtCurrent", "ConvertibleDebtCurrent"), included_in_total=total_debt_tag)
+        else:
+            short_debt, short_val = None, 0.0
+            current_debt, current_val = None, 0.0
 
     # Finance (capital) leases are a debt-like claim and must be included exactly once.
     # The `LongTermDebtAndCapitalLeaseObligations` tag already contains them; the
     # notes/bonds-only tags (`LongTermDebtNoncurrent`, `LongTermDebt`) do not. Operating
     # leases are intentionally NOT treated as finance leases.
-    leases_in_debt = long_debt["tag"] == "LongTermDebtAndCapitalLeaseObligations"
+    leases_in_debt = bool(long_debt and long_debt["tag"] == "LongTermDebtAndCapitalLeaseObligations")
     finance_lease = finance_lease_liability(facts, asof)
     lease_assumptions = []
     lease_excluded = []
@@ -387,7 +405,7 @@ def get_sec_financials(ticker: str, user_agent: str) -> dict:
         lease_val = finance_lease["value"]
         lease_assumptions.append(
             f"Finance-lease liability {lease_val:,.0f} ({finance_lease['tag']}) added to debt "
-            f"(not included in {long_debt['tag']})")
+            f"(not included in {long_debt['tag'] if long_debt else 'long-term debt (unavailable)'})")
 
     if debt_blocked:
         net_debt = None
@@ -472,11 +490,11 @@ def get_sec_financials(ticker: str, user_agent: str) -> dict:
                    "lease_assumptions": lease_assumptions,
                    "debt_reconciliation": {
                        "reference_date": asof,
-                       "long_term_debt": long_debt["value"],
+                       "long_term_debt": (long_debt["value"] if long_debt else None),
                        "current_portion_long_term_debt": current_val,
                        "short_term_borrowings": short_val,
                        "finance_lease": lease_val,
-                       "total_debt": long_debt["value"] + current_val + short_val + lease_val,
+                       "total_debt": ((long_debt["value"] if long_debt else None) + current_val + short_val + lease_val) if not debt_blocked else None,
                        "cash_and_equivalents": cash["value"],
                        "net_debt": net_debt,
                    },
@@ -487,6 +505,6 @@ def get_sec_financials(ticker: str, user_agent: str) -> dict:
                    },
                    "excluded_investment_tags": inv_excluded,
                    "investment_assumptions": inv_assumptions,
-                   "disclosure_warnings": assumptions + lease_assumptions,
+                   "disclosure_warnings": assumptions + lease_assumptions + ([fcff_warning] if fcff_warning else []),
                    "method_note": "US-GAAP approximate FCFF = operating cash flow - capex + after-tax interest expense; needs filing-level review"},
     }

@@ -162,7 +162,19 @@ python -m unittest discover -s tests -v
 against the $0.01/share tolerance (both the five-year DCF and the multi-stage DCF). The
 suite uses synthetic or mocked inputs and runs from a clean clone without historical
 output files, live data, or an SEC contact. At the time of writing the full suite is
-**345 tests + 32 subtests** (`python -m pytest -q`).
+**367 tests + 32 subtests** were reported for the uploaded baseline `665f614`.
+The subsequent no-API release candidate adds targeted checks; the complete suite must be
+rerun before publication. See [release acceptance](evidence/FINAL_ACCEPTANCE_CHECKLIST.md).
+
+The portable fixture-based verification is independent of live data and paid APIs:
+
+```bash
+python3 evidence/batch_verify.py
+```
+
+It requires the complete 91-comparison matrix and returns nonzero if any check is missing,
+invalid or failed. The source software version remains `0.1.0`; `1.0.0` is the academic report
+version, not a claim of a separately tagged software release.
 
 ## AI agent features (optional; offline demo works without them)
 
@@ -184,7 +196,11 @@ committed):
 
 A frozen **five-company holdout experiment** (PFE, INTC, DE, PEP, CSCO) measures the
 reconciliation agent on previously unseen companies; its failures and partial recoveries
-are documented in `evidence/HOLDOUT_EVALUATION.md`.
+are documented in `evidence/HOLDOUT_EVALUATION.md`. A later five-company evaluation
+(MRK, ABBV, CVX, TMO, VZ) did not demonstrate a full debt recovery in any of the three
+debt-blocked cases (four historical LLM calls). See `evidence/UNSEEN_AI_EVALUATION.md`.
+No additional paid AI calls are required for the public demonstration; archived Markdown
+research is explicitly historical, not matched to the active valuation snapshot.
 
 ## Examples
 
