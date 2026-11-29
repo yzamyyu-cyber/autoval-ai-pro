@@ -6,6 +6,7 @@ the LLM); the LLM only writes the narrative/interpretation. The agent never modi
 inputs, valuation formulas or reconciliation records.
 """
 from __future__ import annotations
+import hashlib
 import json
 import re
 
@@ -13,6 +14,39 @@ from .reconciliation import llm as llm_mod
 
 PROMPT_VERSION = "research_v2"
 MODEL_VERSION = "deepseek-v4-pro-0813"
+
+
+def snapshot_fingerprint(result: dict) -> str:
+    """Deterministic fingerprint of a canonical valuation snapshot.
+
+    Covers the snapshot identity (ticker, run_utc, basis, periods, market/WACC mode) AND
+    the valuation numbers (scenarios, sensitivity grid, drivers), so a cached artifact from
+    a different snapshot — or a different basis with different numbers — is never mistaken
+    for a match.
+    """
+    a = result.get("analysis") or {}
+    scenarios = {c: {k: a["scenarios"][c].get(k) for k in
+                     ("intrinsic_per_share_usd", "wacc", "terminal_growth")}
+                 for c in ("bear", "base", "bull") if c in a.get("scenarios", {})}
+    drivers = ((a.get("forecast") or {}).get("base") or {}).get("drivers") or {}
+    payload = {
+        "ticker": result.get("ticker"),
+        "company": result.get("company"),
+        "snapshot": result.get("run_utc"),
+        "basis": result.get("valuation_basis", "annual"),
+        "period": a.get("financial_asof"),
+        "basis_asof": result.get("valuation_basis_asof"),
+        "market_mode": result.get("market_mode"),
+        "wacc_basis": result.get("wacc_basis"),
+        "reconciled": bool(result.get("reconciled")),
+        "scenarios": scenarios,
+        "sensitivity": a.get("sensitivity") or [],
+        "drivers": {k: round(v, 6) for k, v in sorted(drivers.items())},
+        "prompt_version": PROMPT_VERSION,
+        "model_version": MODEL_VERSION,
+    }
+    canon = json.dumps(payload, sort_keys=True, default=str)
+    return hashlib.sha1(canon.encode()).hexdigest()
 
 
 def research_cache_key(result: dict) -> dict:
@@ -30,13 +64,14 @@ def research_cache_key(result: dict) -> dict:
         "market_mode": result.get("market_mode"),
         "prompt_version": PROMPT_VERSION,
         "model_version": MODEL_VERSION,
+        "fingerprint": snapshot_fingerprint(result),
     }
 
 
 def validate_research_cache_match(key: dict, meta: dict) -> bool:
     """True only when the cached report identity matches the current analysis identity."""
     for field in ("company", "ticker", "snapshot", "period", "basis", "corrections",
-                  "market_mode", "prompt_version", "model_version"):
+                  "market_mode", "prompt_version", "model_version", "fingerprint"):
         if key.get(field) != meta.get(field):
             return False
     if key.get("drivers") != meta.get("drivers"):

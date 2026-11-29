@@ -12,6 +12,8 @@ Usage: .venv/bin/python evidence/batch_verify.py
 from __future__ import annotations
 import csv
 import json
+import math
+from collections import Counter
 import os
 import sys
 
@@ -90,105 +92,109 @@ def multistage_intrinsic(rows, drivers, wacc, tg, net_debt, shares, roic=0.12, t
 
 
 # ---- snapshot generation (uses autoval; generation only, not verification) ----
-def build_snapshot(ticker, snap_path):
-    from autoval.sec import get_sec_financials
-    from autoval.forecast_data import retrieve_history
-    from autoval.finance import analyze_driver_valuation
-    from autoval.wacc import compute_wacc
-    snap = json.load(open(snap_path))
-    wi = snap["wacc"]["inputs"]
-    stock = get_sec_financials(ticker, os.environ["SEC_USER_AGENT"])
-    hist = retrieve_history(ticker, os.environ["SEC_USER_AGENT"])
-    debt = stock["total_debt"]
-    interest = stock["source"]["annual_records"][-1]["interest"]["value"]
-    wacc = compute_wacc(wi["risk_free_rate"]["value"], wi["beta"]["value"],
-                        wi["equity_risk_premium"]["value"], wi["equity_value"]["value"],
-                        debt, interest / debt, wi["marginal_tax_rate"]["value"])["wacc"]
-    stock["market_price"] = snap["analysis"]["market_price"]
-    stock["price_date"] = snap["analysis"]["price_date"]
-    val = analyze_driver_valuation(stock, hist, wacc)
-    return {
-        "ticker": ticker,
-        "analysis": val,
-        "wacc": {"inputs": {
-            "risk_free_rate": {"value": wi["risk_free_rate"]["value"]},
-            "beta": {"value": wi["beta"]["value"]},
-            "equity_risk_premium": {"value": wi["equity_risk_premium"]["value"]},
-            "equity_value": {"value": wi["equity_value"]["value"]},
-            "debt_value": {"value": debt},
-            "pre_tax_cost_of_debt": {"value": interest / debt},
-            "marginal_tax_rate": {"value": wi["marginal_tax_rate"]["value"]},
-        }},
-    }
+def load_snapshot(snap_path):
+    """Load a self-contained offline snapshot (no live SEC/market/WACC retrieval)."""
+    with open(snap_path, encoding="utf-8") as f:
+        snap = json.load(f)
+    if not snap.get("_meta", {}).get("offline"):
+        raise ValueError(f"Snapshot {snap_path} is not a self-contained offline snapshot")
+    return snap
 
 
-def verify_ticker(snapshot, rows):
-    a = snapshot["analysis"]
-    coe, cod, wacc = recompute_wacc(snapshot["wacc"]["inputs"])
-    wacc_engine = a["scenarios"]["base"]["wacc"]
-    rows.append([snapshot["ticker"], "n/a", "wacc", "n/a", wacc_engine, wacc,
-                 abs(wacc - wacc_engine), "PASS" if abs(wacc - wacc_engine) < 1e-9 else "FAIL", ""])
+TICKERS = ("MSFT", "AMZN", "AAPL", "HD", "GOOGL", "TSLA", "NVDA")
+BASES = ("annual", "ttm")
+MODELS = ("5yr", "multistage")
+CASES = ("bear", "base", "bull")
+EXPECTED_KEYS = {(t, "n/a", "wacc", "n/a") for t in TICKERS} | {
+    (t, b, m, c) for t in TICKERS for b in BASES for m in MODELS for c in CASES
+}
+HEADER = ["ticker", "basis", "model", "scenario", "autoval_value", "independent_value",
+          "absolute_difference", "status", "reason"]
+SNAPSHOT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "snapshots")
+SNAPSHOTS = {t: os.path.join(SNAPSHOT_DIR, f"{t}.json") for t in TICKERS}
+OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reference_comparison.csv")
 
-    bases = {"annual": a["scenarios"], "ttm": (a.get("ttm") or {})}
-    for basis, scenarios in bases.items():
-        if not scenarios:
-            continue
-        forecast = a["forecast"] if basis == "annual" else (a.get("ttm") or {}).get("forecast", {})
-        ms = a.get("multistage") if basis == "annual" else (a.get("ttm") or {}).get("multistage")
-        for case in ("bear", "base", "bull"):
-            if case not in scenarios or case not in forecast:
-                continue
-            fc = forecast[case]
-            rows5 = project_fcff(fc["drivers"], fc["base_revenue"], fc["base_nwc"])
-            sc = scenarios[case]
-            indep = five_yr_intrinsic(rows5, sc["wacc"], sc["terminal_growth"],
-                                      sc["net_debt_usd"], sc["shares"])
-            _record(rows, snapshot["ticker"], basis, "5yr", case, sc["intrinsic_per_share_usd"], indep)
 
-            ms_case = (ms or {}).get(case)
-            if ms_case:
-                indep_ms = multistage_intrinsic(rows5, fc["drivers"], ms_case["wacc"],
-                                                ms_case["terminal_growth"], ms_case["net_debt_usd"],
-                                                ms_case["shares"])
-                _record(rows, snapshot["ticker"], basis, "multistage", case,
-                        ms_case["intrinsic_per_share_usd"], indep_ms)
+def _unavailable(rows, key, reason):
+    rows.append([*key, "", "", "", "UNAVAILABLE", str(reason)])
 
 
 def _record(rows, t, basis, model, case, eng, indep):
+    if not (math.isfinite(eng) and math.isfinite(indep)):
+        raise ValueError("non-finite numerical result")
     diff = abs(eng - indep)
-    status = "PASS" if diff < 0.01 else "FAIL"
+    tol = 1e-9 if model == "wacc" else 0.01
+    status = "PASS" if diff < tol else "FAIL"
     rows.append([t, basis, model, case, eng, indep, diff, status, ""])
 
 
-SNAPSHOTS = {
-    "MSFT": "/Users/yumin/Downloads/AutoVal_AI_Starter/outputs/workswarm_msft_v8/analysis.json",
-    "AMZN": "outputs/amzn_audit/analysis.json",
-    "AAPL": "/tmp/aapl_diag/analysis.json",
-    "HD": "/Users/yumin/Downloads/AutoVal_AI_Starter/outputs/hd_fresh_skill/analysis.json",
-    "GOOGL": "/tmp/googl_v2/analysis.json",
-    "TSLA": "/tmp/tsla_v2/analysis.json",
-    "NVDA": "outputs/nvda_audit/analysis.json",
-}
+def verify_ticker(snapshot, rows, expected_ticker=None):
+    """Record every required check, including missing/invalid sections, not just available ones."""
+    t = expected_ticker or snapshot["ticker"]
+    keys = sorted(k for k in EXPECTED_KEYS if k[0] == t)
+    a = snapshot.get("analysis") or {}
+    if snapshot.get("ticker") != t or not isinstance(a, dict) or a.get("ticker") != t:
+        for key in keys:
+            _unavailable(rows, key, "snapshot/analysis ticker mismatch or missing analysis")
+        return
+    for key in keys:
+        _, basis, model, case = key
+        try:
+            if model == "wacc":
+                _, _, independent = recompute_wacc(snapshot["wacc"]["inputs"])
+                engine = a["scenarios"]["base"]["wacc"]
+            else:
+                selected = a if basis == "annual" else a["ttm"]
+                forecast = selected["forecast"][case]
+                projected = project_fcff(forecast["drivers"], forecast["base_revenue"], forecast["base_nwc"])
+                if model == "5yr":
+                    sc = selected["scenarios"][case] if basis == "annual" else selected[case]
+                    independent = five_yr_intrinsic(projected, sc["wacc"], sc["terminal_growth"],
+                                                    sc["net_debt_usd"], sc["shares"])
+                else:
+                    sc = selected["multistage"][case]
+                    independent = multistage_intrinsic(projected, forecast["drivers"], sc["wacc"],
+                                                        sc["terminal_growth"], sc["net_debt_usd"], sc["shares"])
+                engine = sc["intrinsic_per_share_usd"]
+            _record(rows, *key, engine, independent)
+        except (KeyError, TypeError, ValueError, ArithmeticError, AttributeError) as exc:
+            _unavailable(rows, key, f"{type(exc).__name__}: {exc}")
+
+
+def run_checks(snapshots=None):
+    """Use the fixed expected matrix even if a snapshot or mapping entry is absent."""
+    snapshots = SNAPSHOTS if snapshots is None else snapshots
+    rows = [HEADER[:]]
+    for t in TICKERS:
+        try:
+            snap = load_snapshot(snapshots[t])
+        except (OSError, KeyError, TypeError, ValueError, AttributeError) as exc:
+            for key in sorted(k for k in EXPECTED_KEYS if k[0] == t):
+                _unavailable(rows, key, f"snapshot load failed: {exc}")
+            continue
+        verify_ticker(snap, rows, expected_ticker=t)
+    return rows
+
+
+def complete_matrix(rows):
+    return Counter(tuple(r[:4]) for r in rows[1:]) == Counter(EXPECTED_KEYS)
 
 
 def main():
-    rows = [["ticker", "basis", "model", "scenario", "autoval_value", "independent_value",
-             "absolute_difference", "status", "reason"]]
-    for t, sp in SNAPSHOTS.items():
-        if not os.path.exists(sp):
-            rows.append([t, "n/a", "n/a", "n/a", "", "", "", "UNAVAILABLE", f"missing snapshot {sp}"])
-            continue
-        snap = build_snapshot(t, sp)
-        verify_ticker(snap, rows)
-    with open("evidence/reference_comparison.csv", "w", newline="") as f:
-        csv.writer(f).writerows(rows)
+    rows = run_checks()
+    with open(OUTPUT, "w", newline="", encoding="utf-8") as f:
+        csv.writer(f, lineterminator="\n").writerows(rows)
     total = len(rows) - 1
     passed = sum(1 for r in rows[1:] if r[7] == "PASS")
     failed = sum(1 for r in rows[1:] if r[7] == "FAIL")
     unav = sum(1 for r in rows[1:] if r[7] == "UNAVAILABLE")
-    maxdiff = max((r[6] for r in rows[1:] if r[7] in ("PASS", "FAIL") and r[6] != ""), default=0.0)
+    maxdiff = max((r[6] for r in rows[1:] if r[7] in ("PASS", "FAIL")), default=0.0)
     print(f"total={total} passed={passed} failed={failed} unavailable={unav} max_diff={maxdiff:.6f}")
+    complete = complete_matrix(rows)
+    if not complete:
+        print("ERROR: missing, duplicate, or unexpected comparison identifiers", file=sys.stderr)
+    return 0 if complete and passed == len(EXPECTED_KEYS) and not failed and not unav else 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

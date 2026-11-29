@@ -1,0 +1,2628 @@
+{
+  "_meta": {
+    "offline": true,
+    "source": "deterministic fixture tests/fixtures/NVDA.json",
+    "generated_utc": "2026-11-29T05:40:32.186833+00:00",
+    "note": "Self-contained snapshot for offline numerical verification."
+  },
+  "ticker": "NVDA",
+  "company": "NVIDIA CORP",
+  "market_price": 165.0500030517578,
+  "price_date": "2026-11-23",
+  "analysis": {
+    "ticker": "NVDA",
+    "market_price": 165.0500030517578,
+    "price_date": "2026-11-23",
+    "financial_asof": "2026-01-25",
+    "scenarios": {
+      "bear": {
+        "years": 5,
+        "forecast_fcff_usd": [
+          108232359679.2518,
+          132043478808.6872,
+          161093044146.59836,
+          196533513858.85,
+          239770886907.797
+        ],
+        "pv_forecast_fcff_usd": [
+          94707832833.1307,
+          101105434865.93315,
+          107935200855.46167,
+          115226323878.2058,
+          123009969030.07419
+        ],
+        "pv_terminal_value_usd": 976937066529.1656,
+        "terminal_weight_of_ev": 0.6431779756702065,
+        "enterprise_value_usd": 1518921827991.9712,
+        "net_debt_usd": 10923000000.0,
+        "equity_value_usd": 1507998827991.9712,
+        "shares": 24514000000.0,
+        "intrinsic_per_share_usd": 61.51582067357311,
+        "wacc": 0.14280262193255397,
+        "terminal_growth": 0.015,
+        "upside_vs_price_pct": -62.728979378278204,
+        "intrinsic_per_share_usd_cash_only": 61.51582067357311,
+        "intrinsic_per_share_usd_conservative": 61.51582067357311,
+        "intrinsic_per_share_usd_upper": 61.51582067357311
+      },
+      "base": {
+        "years": 5,
+        "forecast_fcff_usd": [
+          117331354025.29475,
+          146664192531.6184,
+          183330240664.52307,
+          229162800830.65384,
+          286453501038.31726
+        ],
+        "pv_forecast_fcff_usd": [
+          102669832719.56425,
+          112300486922.60484,
+          122834517491.63101,
+          134356663099.78119,
+          146959611092.5254
+        ],
+        "pv_terminal_value_usd": 1220648231734.8547,
+        "terminal_weight_of_ev": 0.6634789498687761,
+        "enterprise_value_usd": 1839769343060.9614,
+        "net_debt_usd": 10923000000.0,
+        "equity_value_usd": 1828846343060.9614,
+        "shares": 24514000000.0,
+        "intrinsic_per_share_usd": 74.6041585649409,
+        "wacc": 0.14280262193255397,
+        "terminal_growth": 0.02,
+        "upside_vs_price_pct": -54.79905653709931,
+        "intrinsic_per_share_usd_cash_only": 74.6041585649409,
+        "intrinsic_per_share_usd_conservative": 74.6041585649409,
+        "intrinsic_per_share_usd_upper": 74.6041585649409
+      },
+      "bull": {
+        "years": 5,
+        "forecast_fcff_usd": [
+          126447640471.8525,
+          161852979803.9712,
+          207171814149.0831,
+          265179922110.82642,
+          339430300301.8578
+        ],
+        "pv_forecast_fcff_usd": [
+          110646963915.79962,
+          123930511791.02225,
+          138808795191.81796,
+          155473267592.8469,
+          174138367115.67233
+        ],
+        "pv_terminal_value_usd": 1515177025480.4412,
+        "terminal_weight_of_ev": 0.6830737306807133,
+        "enterprise_value_usd": 2218174931087.6,
+        "net_debt_usd": 10923000000.0,
+        "equity_value_usd": 2207251931087.6,
+        "shares": 24514000000.0,
+        "intrinsic_per_share_usd": 90.04046386096108,
+        "wacc": 0.14280262193255397,
+        "terminal_growth": 0.025,
+        "upside_vs_price_pct": -45.446554258635544,
+        "intrinsic_per_share_usd_cash_only": 90.04046386096108,
+        "intrinsic_per_share_usd_conservative": 90.04046386096108,
+        "intrinsic_per_share_usd_upper": 90.04046386096108
+      }
+    },
+    "forecast": {
+      "base": {
+        "drivers": {
+          "revenue_growth": 0.25,
+          "operating_margin": 0.5897362474596465,
+          "normalized_tax_rate": 0.21,
+          "da_ratio": 0.01754441755607408,
+          "capex_ratio": 0.023441595287078815,
+          "nwc_ratio": 0.12654558252831832
+        },
+        "rows": [
+          {
+            "year": 1,
+            "revenue": 269922500000.0,
+            "revenue_growth": 0.25,
+            "operating_margin": 0.5897362474596465,
+            "ebit": 159183082254.92642,
+            "normalized_tax_rate": 0.21,
+            "nopat": 125754634981.39188,
+            "da": 4735633047.779406,
+            "da_ratio": 0.01754441755607408,
+            "capex": 6327414003.876532,
+            "capex_ratio": 0.023441595287078815,
+            "nwc": 34157500000.000004,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 6831500000.000004,
+            "fcff": 117331354025.29475
+          },
+          {
+            "year": 2,
+            "revenue": 337403125000.0,
+            "revenue_growth": 0.25,
+            "operating_margin": 0.5897362474596465,
+            "ebit": 198978852818.65802,
+            "normalized_tax_rate": 0.21,
+            "nopat": 157193293726.73984,
+            "da": 5919541309.7242565,
+            "da_ratio": 0.01754441755607408,
+            "capex": 7909267504.845664,
+            "capex_ratio": 0.023441595287078815,
+            "nwc": 42696875000.0,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 8539374999.999996,
+            "fcff": 146664192531.6184
+          },
+          {
+            "year": 3,
+            "revenue": 421753906250.0,
+            "revenue_growth": 0.25,
+            "operating_margin": 0.5897362474596465,
+            "ebit": 248723566023.32254,
+            "normalized_tax_rate": 0.21,
+            "nopat": 196491617158.4248,
+            "da": 7399426637.155321,
+            "da_ratio": 0.01754441755607408,
+            "capex": 9886584381.05708,
+            "capex_ratio": 0.023441595287078815,
+            "nwc": 53371093750.00001,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 10674218750.000008,
+            "fcff": 183330240664.52307
+          },
+          {
+            "year": 4,
+            "revenue": 527192382812.5,
+            "revenue_growth": 0.25,
+            "operating_margin": 0.5897362474596465,
+            "ebit": 310904457529.1532,
+            "normalized_tax_rate": 0.21,
+            "nopat": 245614521448.03104,
+            "da": 9249283296.44415,
+            "da_ratio": 0.01754441755607408,
+            "capex": 12358230476.32135,
+            "capex_ratio": 0.023441595287078815,
+            "nwc": 66713867187.50001,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 13342773437.5,
+            "fcff": 229162800830.65384
+          },
+          {
+            "year": 5,
+            "revenue": 658990478515.625,
+            "revenue_growth": 0.25,
+            "operating_margin": 0.5897362474596465,
+            "ebit": 388630571911.44147,
+            "normalized_tax_rate": 0.21,
+            "nopat": 307018151810.03876,
+            "da": 11561604120.55519,
+            "da_ratio": 0.01754441755607408,
+            "capex": 15447788095.401688,
+            "capex_ratio": 0.023441595287078815,
+            "nwc": 83392333984.375,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 16678466796.874992,
+            "fcff": 286453501038.31726
+          }
+        ],
+        "base_revenue": 215938000000.0,
+        "base_nwc": 27326000000.0
+      },
+      "bear": {
+        "drivers": {
+          "revenue_growth": 0.22,
+          "operating_margin": 0.5597362474596465,
+          "normalized_tax_rate": 0.21,
+          "da_ratio": 0.018421638433877785,
+          "capex_ratio": 0.026957834580140633,
+          "nwc_ratio": 0.12654558252831832
+        },
+        "rows": [
+          {
+            "year": 1,
+            "revenue": 263444360000.0,
+            "revenue_growth": 0.22,
+            "operating_margin": 0.5597362474596465,
+            "ebit": 147459357480.8082,
+            "normalized_tax_rate": 0.21,
+            "nopat": 116492892409.83849,
+            "da": 4853076747.364335,
+            "da_ratio": 0.018421638433877785,
+            "capex": 7101889477.951018,
+            "capex_ratio": 0.026957834580140633,
+            "nwc": 33337720000.000004,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 6011720000.000004,
+            "fcff": 108232359679.2518
+          },
+          {
+            "year": 2,
+            "revenue": 321402119200.0,
+            "revenue_growth": 0.22,
+            "operating_margin": 0.5597362474596465,
+            "ebit": 179900416126.586,
+            "normalized_tax_rate": 0.21,
+            "nopat": 142121328740.00296,
+            "da": 5920753631.78449,
+            "da_ratio": 0.018421638433877785,
+            "capex": 8664305163.100243,
+            "capex_ratio": 0.026957834580140633,
+            "nwc": 40672018400.0,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 7334298399.999996,
+            "fcff": 132043478808.6872
+          },
+          {
+            "year": 3,
+            "revenue": 392110585424.0,
+            "revenue_growth": 0.22,
+            "operating_margin": 0.5597362474596465,
+            "ebit": 219478507674.4349,
+            "normalized_tax_rate": 0.21,
+            "nopat": 173388021062.8036,
+            "da": 7223319430.777077,
+            "da_ratio": 0.018421638433877785,
+            "capex": 10570452298.982294,
+            "capex_ratio": 0.026957834580140633,
+            "nwc": 49619862448.00001,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 8947844048.000008,
+            "fcff": 161093044146.59836
+          },
+          {
+            "year": 4,
+            "revenue": 478374914217.27997,
+            "revenue_growth": 0.22,
+            "operating_margin": 0.5597362474596465,
+            "ebit": 267763779362.81058,
+            "normalized_tax_rate": 0.21,
+            "nopat": 211533385696.62036,
+            "da": 8812449705.548033,
+            "da_ratio": 0.018421638433877785,
+            "capex": 12895951804.7584,
+            "capex_ratio": 0.026957834580140633,
+            "nwc": 60536232186.56,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 10916369738.55999,
+            "fcff": 196533513858.85
+          },
+          {
+            "year": 5,
+            "revenue": 583617395345.0815,
+            "revenue_growth": 0.22,
+            "operating_margin": 0.5597362474596465,
+            "ebit": 326671810822.6289,
+            "normalized_tax_rate": 0.21,
+            "nopat": 258070730549.87686,
+            "da": 10751188640.7686,
+            "da_ratio": 0.018421638433877785,
+            "capex": 15733061201.805246,
+            "capex_ratio": 0.026957834580140633,
+            "nwc": 73854203267.6032,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 13317971081.043198,
+            "fcff": 239770886907.797
+          }
+        ],
+        "base_revenue": 215938000000.0,
+        "base_nwc": 27326000000.0
+      },
+      "bull": {
+        "drivers": {
+          "revenue_growth": 0.28,
+          "operating_margin": 0.6197362474596465,
+          "normalized_tax_rate": 0.21,
+          "da_ratio": 0.016667196678270373,
+          "capex_ratio": 0.021097435758370933,
+          "nwc_ratio": 0.12654558252831832
+        },
+        "rows": [
+          {
+            "year": 1,
+            "revenue": 276400640000.0,
+            "revenue_growth": 0.28,
+            "operating_margin": 0.6197362474596465,
+            "ebit": 171295495429.04468,
+            "normalized_tax_rate": 0.21,
+            "nopat": 135323441388.9453,
+            "da": 4606823828.879805,
+            "da_ratio": 0.016667196678270373,
+            "capex": 5831344745.972611,
+            "capex_ratio": 0.021097435758370933,
+            "nwc": 34977280000.0,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 7651280000.0,
+            "fcff": 126447640471.8525
+          },
+          {
+            "year": 2,
+            "revenue": 353792819200.0,
+            "revenue_growth": 0.28,
+            "operating_margin": 0.6197362474596465,
+            "ebit": 219258234149.1772,
+            "normalized_tax_rate": 0.21,
+            "nopat": 173214004977.84998,
+            "da": 5896734500.96615,
+            "da_ratio": 0.016667196678270373,
+            "capex": 7464121274.844942,
+            "capex_ratio": 0.021097435758370933,
+            "nwc": 44770918400.0,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 9793638400.0,
+            "fcff": 161852979803.9712
+          },
+          {
+            "year": 3,
+            "revenue": 452854808576.0,
+            "revenue_growth": 0.28,
+            "operating_margin": 0.6197362474596465,
+            "ebit": 280650539710.9468,
+            "normalized_tax_rate": 0.21,
+            "nopat": 221713926371.64795,
+            "da": 7547820161.236672,
+            "da_ratio": 0.016667196678270373,
+            "capex": 9554075231.801527,
+            "capex_ratio": 0.021097435758370933,
+            "nwc": 57306775552.00001,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 12535857152.000008,
+            "fcff": 207171814149.0831
+          },
+          {
+            "year": 4,
+            "revenue": 579654154977.28,
+            "revenue_growth": 0.28,
+            "operating_margin": 0.6197362474596465,
+            "ebit": 359232690830.0119,
+            "normalized_tax_rate": 0.21,
+            "nopat": 283793825755.7094,
+            "da": 9661209806.382942,
+            "da_ratio": 0.016667196678270373,
+            "capex": 12229216296.705954,
+            "capex_ratio": 0.021097435758370933,
+            "nwc": 73352672706.56001,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 16045897154.560005,
+            "fcff": 265179922110.82642
+          },
+          {
+            "year": 5,
+            "revenue": 741957318370.9185,
+            "revenue_growth": 0.28,
+            "operating_margin": 0.6197362474596465,
+            "ebit": 459817844262.4152,
+            "normalized_tax_rate": 0.21,
+            "nopat": 363256096967.30804,
+            "da": 12366348552.170166,
+            "da_ratio": 0.016667196678270373,
+            "capex": 15653396859.783623,
+            "capex_ratio": 0.021097435758370933,
+            "nwc": 93891421064.39682,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 20538748357.836807,
+            "fcff": 339430300301.8578
+          }
+        ],
+        "base_revenue": 215938000000.0,
+        "base_nwc": 27326000000.0
+      }
+    },
+    "assumption_provenance": {
+      "method": "Driver-based five-year forecast (Revenue -> EBIT -> NOPAT -> FCFF)",
+      "wacc": "Company-specific WACC (single rate across scenarios)",
+      "terminal_growth": "1.5% / 2.0% / 2.5% (Bear/Base/Bull), separate from operating growth"
+    },
+    "bridge": {
+      "operating_enterprise_value_usd": 1839769343060.9614,
+      "total_debt_usd": 33366000000.0,
+      "cash_and_equivalents_usd": 22443000000.0,
+      "short_term_investments_usd": 0.0,
+      "restricted_investments_total_usd": null,
+      "long_term_investments_usd": null,
+      "other_claims_usd": 0.0,
+      "eligible_nonoperating_securities_usd": {
+        "conservative": 0.0,
+        "upper": 0.0
+      },
+      "equity_value_usd_cash_only": 1828846343060.9614,
+      "equity_value_usd": {
+        "conservative": 1828846343060.9614,
+        "upper": 1828846343060.9614
+      },
+      "notes": [
+        "Upper bound assumes the entire short-term investments balance is nonoperating and unrestricted; it is not a verified valuation.",
+        "Restricted investments not reported/verifiable; conservative bound equals upper bound (restriction amount unknown)."
+      ],
+      "restricted_in_short_term_usd": null
+    },
+    "sensitivity": [
+      {
+        "wacc": 0.127803,
+        "terminal_growth": 0.015,
+        "intrinsic_per_share_usd": 83.52413764200885
+      },
+      {
+        "wacc": 0.132803,
+        "terminal_growth": 0.015,
+        "intrinsic_per_share_usd": 79.50086165667722
+      },
+      {
+        "wacc": 0.142803,
+        "terminal_growth": 0.015,
+        "intrinsic_per_share_usd": 72.42129486437554
+      },
+      {
+        "wacc": 0.152803,
+        "terminal_growth": 0.015,
+        "intrinsic_per_share_usd": 66.39607262136134
+      },
+      {
+        "wacc": 0.157803,
+        "terminal_growth": 0.015,
+        "intrinsic_per_share_usd": 63.70925411751948
+      },
+      {
+        "wacc": 0.127803,
+        "terminal_growth": 0.02,
+        "intrinsic_per_share_usd": 86.49392585005273
+      },
+      {
+        "wacc": 0.132803,
+        "terminal_growth": 0.02,
+        "intrinsic_per_share_usd": 82.1708870691913
+      },
+      {
+        "wacc": 0.142803,
+        "terminal_growth": 0.02,
+        "intrinsic_per_share_usd": 74.60389634309801
+      },
+      {
+        "wacc": 0.152803,
+        "terminal_growth": 0.02,
+        "intrinsic_per_share_usd": 68.20375867325644
+      },
+      {
+        "wacc": 0.157803,
+        "terminal_growth": 0.02,
+        "intrinsic_per_share_usd": 65.36150225681585
+      },
+      {
+        "wacc": 0.127803,
+        "terminal_growth": 0.025,
+        "intrinsic_per_share_usd": 89.75259553120961
+      },
+      {
+        "wacc": 0.132803,
+        "terminal_growth": 0.025,
+        "intrinsic_per_share_usd": 85.0885888369565
+      },
+      {
+        "wacc": 0.142803,
+        "terminal_growth": 0.025,
+        "intrinsic_per_share_usd": 76.97177336477971
+      },
+      {
+        "wacc": 0.152803,
+        "terminal_growth": 0.025,
+        "intrinsic_per_share_usd": 70.15288788782337
+      },
+      {
+        "wacc": 0.157803,
+        "terminal_growth": 0.025,
+        "intrinsic_per_share_usd": 67.1381638611165
+      }
+    ],
+    "capex_sensitivity": {
+      "capex_ratio_cases": {
+        "three_year_mean": 0.023441595287078815,
+        "fy_latest": 0.027980253591308617,
+        "six_year_mean": 0.0348740791645203,
+        "six_year_median": 0.03134098086263397
+      },
+      "high_capex_ratio": 0.027980253591308617,
+      "label": "Persistent-high-CapEx sensitivity (FY-latest capex intensity), not an established forecast.",
+      "intrinsic_per_share_usd": {
+        "bear": 61.36162153906463,
+        "base": 73.82054546267061,
+        "bull": 88.67909378318443
+      }
+    },
+    "multistage": {
+      "bear": {
+        "case": "bear",
+        "wacc": 0.14280262193255397,
+        "terminal_growth": 0.015,
+        "mature_incremental_roic": 0.12,
+        "transition_years": 5,
+        "sustainable_margin": 0.5597362474596465,
+        "normalized_tax_rate": 0.21,
+        "reinvestment_rate_explicit": 0.0709101865333119,
+        "reinvestment_rate_terminal": 0.125,
+        "explicit_rows": [
+          {
+            "year": 1,
+            "revenue": 263444360000.0,
+            "revenue_growth": 0.22,
+            "operating_margin": 0.5597362474596465,
+            "ebit": 147459357480.8082,
+            "normalized_tax_rate": 0.21,
+            "nopat": 116492892409.83849,
+            "da": 4853076747.364335,
+            "da_ratio": 0.018421638433877785,
+            "capex": 7101889477.951018,
+            "capex_ratio": 0.026957834580140633,
+            "nwc": 33337720000.000004,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 6011720000.000004,
+            "fcff": 108232359679.2518
+          },
+          {
+            "year": 2,
+            "revenue": 321402119200.0,
+            "revenue_growth": 0.22,
+            "operating_margin": 0.5597362474596465,
+            "ebit": 179900416126.586,
+            "normalized_tax_rate": 0.21,
+            "nopat": 142121328740.00296,
+            "da": 5920753631.78449,
+            "da_ratio": 0.018421638433877785,
+            "capex": 8664305163.100243,
+            "capex_ratio": 0.026957834580140633,
+            "nwc": 40672018400.0,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 7334298399.999996,
+            "fcff": 132043478808.6872
+          },
+          {
+            "year": 3,
+            "revenue": 392110585424.0,
+            "revenue_growth": 0.22,
+            "operating_margin": 0.5597362474596465,
+            "ebit": 219478507674.4349,
+            "normalized_tax_rate": 0.21,
+            "nopat": 173388021062.8036,
+            "da": 7223319430.777077,
+            "da_ratio": 0.018421638433877785,
+            "capex": 10570452298.982294,
+            "capex_ratio": 0.026957834580140633,
+            "nwc": 49619862448.00001,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 8947844048.000008,
+            "fcff": 161093044146.59836
+          },
+          {
+            "year": 4,
+            "revenue": 478374914217.27997,
+            "revenue_growth": 0.22,
+            "operating_margin": 0.5597362474596465,
+            "ebit": 267763779362.81058,
+            "normalized_tax_rate": 0.21,
+            "nopat": 211533385696.62036,
+            "da": 8812449705.548033,
+            "da_ratio": 0.018421638433877785,
+            "capex": 12895951804.7584,
+            "capex_ratio": 0.026957834580140633,
+            "nwc": 60536232186.56,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 10916369738.55999,
+            "fcff": 196533513858.85
+          },
+          {
+            "year": 5,
+            "revenue": 583617395345.0815,
+            "revenue_growth": 0.22,
+            "operating_margin": 0.5597362474596465,
+            "ebit": 326671810822.6289,
+            "normalized_tax_rate": 0.21,
+            "nopat": 258070730549.87686,
+            "da": 10751188640.7686,
+            "da_ratio": 0.018421638433877785,
+            "capex": 15733061201.805246,
+            "capex_ratio": 0.026957834580140633,
+            "nwc": 73854203267.6032,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 13317971081.043198,
+            "fcff": 239770886907.797
+          }
+        ],
+        "transition_rows": [
+          {
+            "year": 6,
+            "revenue_growth": 0.179,
+            "operating_margin": 0.5597362474596465,
+            "reinvestment_rate": 0.08172814922664952,
+            "revenue": 688084909111.8512,
+            "nopat": 304265391318.3048,
+            "fcff": 279398344012.1375
+          },
+          {
+            "year": 7,
+            "revenue_growth": 0.13799999999999998,
+            "operating_margin": 0.5597362474596465,
+            "reinvestment_rate": 0.09254611191998714,
+            "revenue": 783040626569.2866,
+            "nopat": 346254015320.23083,
+            "fcff": 314209552465.6598
+          },
+          {
+            "year": 8,
+            "revenue_growth": 0.097,
+            "operating_margin": 0.5597362474596465,
+            "reinvestment_rate": 0.10336407461332475,
+            "revenue": 858995567346.5074,
+            "nopat": 379840654806.2933,
+            "fcff": 340578777021.72144
+          },
+          {
+            "year": 9,
+            "revenue_growth": 0.055999999999999966,
+            "operating_margin": 0.5597362474596465,
+            "reinvestment_rate": 0.11418203730666238,
+            "revenue": 907099319117.9119,
+            "nopat": 401111731475.4457,
+            "fcff": 355311976787.9764
+          },
+          {
+            "year": 10,
+            "revenue_growth": 0.014999999999999986,
+            "operating_margin": 0.5597362474596465,
+            "reinvestment_rate": 0.125,
+            "revenue": 920705808904.6804,
+            "nopat": 407128407447.57733,
+            "fcff": 356237356516.6302
+          }
+        ],
+        "terminal": {
+          "year": 11,
+          "revenue_usd": 934516396038.2505,
+          "nopat_usd": 413235333559.2909,
+          "fcff_usd": 361580916864.3795,
+          "reinvestment_rate": 0.125,
+          "terminal_value_usd": 2829213606080.779,
+          "pv_terminal_value_usd": 744652165597.8379
+        },
+        "forecast_fcff_usd": [
+          108232359679.2518,
+          132043478808.6872,
+          161093044146.59836,
+          196533513858.85,
+          239770886907.797,
+          279398344012.1375,
+          314209552465.6598,
+          340578777021.72144,
+          355311976787.9764,
+          356237356516.6302
+        ],
+        "pv_forecast_fcff_usd": 1108549184433.9758,
+        "pv_terminal_value_usd": 744652165597.8379,
+        "terminal_weight_of_ev": 0.4018193520013648,
+        "enterprise_value_usd": 1853201350031.8137,
+        "net_debt_usd": 10923000000.0,
+        "equity_value_usd": 1842278350031.8137,
+        "shares": 24514000000.0,
+        "intrinsic_per_share_usd": 75.15209064337985
+      },
+      "base": {
+        "case": "base",
+        "wacc": 0.14280262193255397,
+        "terminal_growth": 0.02,
+        "mature_incremental_roic": 0.12,
+        "transition_years": 5,
+        "sustainable_margin": 0.5897362474596465,
+        "normalized_tax_rate": 0.21,
+        "reinvestment_rate_explicit": 0.06698187273450024,
+        "reinvestment_rate_terminal": 0.16666666666666669,
+        "explicit_rows": [
+          {
+            "year": 1,
+            "revenue": 269922500000.0,
+            "revenue_growth": 0.25,
+            "operating_margin": 0.5897362474596465,
+            "ebit": 159183082254.92642,
+            "normalized_tax_rate": 0.21,
+            "nopat": 125754634981.39188,
+            "da": 4735633047.779406,
+            "da_ratio": 0.01754441755607408,
+            "capex": 6327414003.876532,
+            "capex_ratio": 0.023441595287078815,
+            "nwc": 34157500000.000004,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 6831500000.000004,
+            "fcff": 117331354025.29475
+          },
+          {
+            "year": 2,
+            "revenue": 337403125000.0,
+            "revenue_growth": 0.25,
+            "operating_margin": 0.5897362474596465,
+            "ebit": 198978852818.65802,
+            "normalized_tax_rate": 0.21,
+            "nopat": 157193293726.73984,
+            "da": 5919541309.7242565,
+            "da_ratio": 0.01754441755607408,
+            "capex": 7909267504.845664,
+            "capex_ratio": 0.023441595287078815,
+            "nwc": 42696875000.0,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 8539374999.999996,
+            "fcff": 146664192531.6184
+          },
+          {
+            "year": 3,
+            "revenue": 421753906250.0,
+            "revenue_growth": 0.25,
+            "operating_margin": 0.5897362474596465,
+            "ebit": 248723566023.32254,
+            "normalized_tax_rate": 0.21,
+            "nopat": 196491617158.4248,
+            "da": 7399426637.155321,
+            "da_ratio": 0.01754441755607408,
+            "capex": 9886584381.05708,
+            "capex_ratio": 0.023441595287078815,
+            "nwc": 53371093750.00001,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 10674218750.000008,
+            "fcff": 183330240664.52307
+          },
+          {
+            "year": 4,
+            "revenue": 527192382812.5,
+            "revenue_growth": 0.25,
+            "operating_margin": 0.5897362474596465,
+            "ebit": 310904457529.1532,
+            "normalized_tax_rate": 0.21,
+            "nopat": 245614521448.03104,
+            "da": 9249283296.44415,
+            "da_ratio": 0.01754441755607408,
+            "capex": 12358230476.32135,
+            "capex_ratio": 0.023441595287078815,
+            "nwc": 66713867187.50001,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 13342773437.5,
+            "fcff": 229162800830.65384
+          },
+          {
+            "year": 5,
+            "revenue": 658990478515.625,
+            "revenue_growth": 0.25,
+            "operating_margin": 0.5897362474596465,
+            "ebit": 388630571911.44147,
+            "normalized_tax_rate": 0.21,
+            "nopat": 307018151810.03876,
+            "da": 11561604120.55519,
+            "da_ratio": 0.01754441755607408,
+            "capex": 15447788095.401688,
+            "capex_ratio": 0.023441595287078815,
+            "nwc": 83392333984.375,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 16678466796.874992,
+            "fcff": 286453501038.31726
+          }
+        ],
+        "transition_rows": [
+          {
+            "year": 6,
+            "revenue_growth": 0.204,
+            "operating_margin": 0.5897362474596465,
+            "reinvestment_rate": 0.08691883152093352,
+            "revenue": 793424536132.8125,
+            "nopat": 369649854779.2867,
+            "fcff": 337520321329.98834
+          },
+          {
+            "year": 7,
+            "revenue_growth": 0.15799999999999997,
+            "operating_margin": 0.5897362474596465,
+            "reinvestment_rate": 0.10685579030736682,
+            "revenue": 918785612841.7968,
+            "nopat": 428054531834.41394,
+            "fcff": 382314426540.5977
+          },
+          {
+            "year": 8,
+            "revenue_growth": 0.11199999999999999,
+            "operating_margin": 0.5897362474596465,
+            "reinvestment_rate": 0.12679274909380012,
+            "revenue": 1021689601480.0781,
+            "nopat": 475996639399.86835,
+            "fcff": 415643716930.9488
+          },
+          {
+            "year": 9,
+            "revenue_growth": 0.06599999999999998,
+            "operating_margin": 0.5897362474596465,
+            "reinvestment_rate": 0.1467297078802334,
+            "revenue": 1089121115177.7633,
+            "nopat": 507412417600.25964,
+            "fcff": 432959941790.9705
+          },
+          {
+            "year": 10,
+            "revenue_growth": 0.01999999999999999,
+            "operating_margin": 0.5897362474596465,
+            "reinvestment_rate": 0.16666666666666669,
+            "revenue": 1110903537481.3186,
+            "nopat": 517560665952.26483,
+            "fcff": 431300554960.22064
+          }
+        ],
+        "terminal": {
+          "year": 11,
+          "revenue_usd": 1133121608230.945,
+          "nopat_usd": 527911879271.31024,
+          "fcff_usd": 439926566059.4252,
+          "reinvestment_rate": 0.16666666666666669,
+          "terminal_value_usd": 3582387404570.588,
+          "pv_terminal_value_usd": 942888346461.5082
+        },
+        "forecast_fcff_usd": [
+          117331354025.29475,
+          146664192531.6184,
+          183330240664.52307,
+          229162800830.65384,
+          286453501038.31726,
+          337520321329.98834,
+          382314426540.5977,
+          415643716930.9488,
+          432959941790.9705,
+          431300554960.22064
+        ],
+        "pv_forecast_fcff_usd": 1307446349176.1929,
+        "pv_terminal_value_usd": 942888346461.5082,
+        "terminal_weight_of_ev": 0.4189991596758063,
+        "enterprise_value_usd": 2250334695637.701,
+        "net_debt_usd": 10923000000.0,
+        "equity_value_usd": 2239411695637.701,
+        "shares": 24514000000.0,
+        "intrinsic_per_share_usd": 91.35235765838709
+      },
+      "bull": {
+        "case": "bull",
+        "wacc": 0.14280262193255397,
+        "terminal_growth": 0.025,
+        "mature_incremental_roic": 0.12,
+        "transition_years": 5,
+        "sustainable_margin": 0.6197362474596465,
+        "normalized_tax_rate": 0.21,
+        "reinvestment_rate_explicit": 0.06558952998824549,
+        "reinvestment_rate_terminal": 0.20833333333333334,
+        "explicit_rows": [
+          {
+            "year": 1,
+            "revenue": 276400640000.0,
+            "revenue_growth": 0.28,
+            "operating_margin": 0.6197362474596465,
+            "ebit": 171295495429.04468,
+            "normalized_tax_rate": 0.21,
+            "nopat": 135323441388.9453,
+            "da": 4606823828.879805,
+            "da_ratio": 0.016667196678270373,
+            "capex": 5831344745.972611,
+            "capex_ratio": 0.021097435758370933,
+            "nwc": 34977280000.0,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 7651280000.0,
+            "fcff": 126447640471.8525
+          },
+          {
+            "year": 2,
+            "revenue": 353792819200.0,
+            "revenue_growth": 0.28,
+            "operating_margin": 0.6197362474596465,
+            "ebit": 219258234149.1772,
+            "normalized_tax_rate": 0.21,
+            "nopat": 173214004977.84998,
+            "da": 5896734500.96615,
+            "da_ratio": 0.016667196678270373,
+            "capex": 7464121274.844942,
+            "capex_ratio": 0.021097435758370933,
+            "nwc": 44770918400.0,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 9793638400.0,
+            "fcff": 161852979803.9712
+          },
+          {
+            "year": 3,
+            "revenue": 452854808576.0,
+            "revenue_growth": 0.28,
+            "operating_margin": 0.6197362474596465,
+            "ebit": 280650539710.9468,
+            "normalized_tax_rate": 0.21,
+            "nopat": 221713926371.64795,
+            "da": 7547820161.236672,
+            "da_ratio": 0.016667196678270373,
+            "capex": 9554075231.801527,
+            "capex_ratio": 0.021097435758370933,
+            "nwc": 57306775552.00001,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 12535857152.000008,
+            "fcff": 207171814149.0831
+          },
+          {
+            "year": 4,
+            "revenue": 579654154977.28,
+            "revenue_growth": 0.28,
+            "operating_margin": 0.6197362474596465,
+            "ebit": 359232690830.0119,
+            "normalized_tax_rate": 0.21,
+            "nopat": 283793825755.7094,
+            "da": 9661209806.382942,
+            "da_ratio": 0.016667196678270373,
+            "capex": 12229216296.705954,
+            "capex_ratio": 0.021097435758370933,
+            "nwc": 73352672706.56001,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 16045897154.560005,
+            "fcff": 265179922110.82642
+          },
+          {
+            "year": 5,
+            "revenue": 741957318370.9185,
+            "revenue_growth": 0.28,
+            "operating_margin": 0.6197362474596465,
+            "ebit": 459817844262.4152,
+            "normalized_tax_rate": 0.21,
+            "nopat": 363256096967.30804,
+            "da": 12366348552.170166,
+            "da_ratio": 0.016667196678270373,
+            "capex": 15653396859.783623,
+            "capex_ratio": 0.021097435758370933,
+            "nwc": 93891421064.39682,
+            "nwc_ratio": 0.12654558252831832,
+            "change_in_nwc": 20538748357.836807,
+            "fcff": 339430300301.8578
+          }
+        ],
+        "transition_rows": [
+          {
+            "year": 6,
+            "revenue_growth": 0.22900000000000004,
+            "operating_margin": 0.6197362474596465,
+            "reinvestment_rate": 0.09413829065726306,
+            "revenue": 911865544277.8589,
+            "nopat": 446441743172.82166,
+            "fcff": 404414480592.4834
+          },
+          {
+            "year": 7,
+            "revenue_growth": 0.17800000000000002,
+            "operating_margin": 0.6197362474596465,
+            "reinvestment_rate": 0.12268705132628063,
+            "revenue": 1074177611159.3177,
+            "nopat": 525908373457.58386,
+            "fcff": 461386225850.2725
+          },
+          {
+            "year": 8,
+            "revenue_growth": 0.12700000000000003,
+            "operating_margin": 0.6197362474596465,
+            "reinvestment_rate": 0.1512358119952982,
+            "revenue": 1210598167776.551,
+            "nopat": 592698736886.697,
+            "fcff": 503061462145.0498
+          },
+          {
+            "year": 9,
+            "revenue_growth": 0.07600000000000001,
+            "operating_margin": 0.6197362474596465,
+            "reinvestment_rate": 0.17978457266431577,
+            "revenue": 1302603628527.569,
+            "nopat": 637743840890.086,
+            "fcff": 523087336986.36255
+          },
+          {
+            "year": 10,
+            "revenue_growth": 0.025000000000000022,
+            "operating_margin": 0.6197362474596465,
+            "reinvestment_rate": 0.20833333333333334,
+            "revenue": 1335168719240.7583,
+            "nopat": 653687436912.3383,
+            "fcff": 517502554222.26776
+          }
+        ],
+        "terminal": {
+          "year": 11,
+          "revenue_usd": 1368547937221.777,
+          "nopat_usd": 670029622835.1466,
+          "fcff_usd": 530440118077.8244,
+          "reinvestment_rate": 0.20833333333333334,
+          "terminal_value_usd": 4502787029490.053,
+          "pv_terminal_value_usd": 1185138550701.53
+        },
+        "forecast_fcff_usd": [
+          126447640471.8525,
+          161852979803.9712,
+          207171814149.0831,
+          265179922110.82642,
+          339430300301.8578,
+          404414480592.4834,
+          461386225850.2725,
+          503061462145.0498,
+          523087336986.36255,
+          517502554222.26776
+        ],
+        "pv_forecast_fcff_usd": 1532261653085.9675,
+        "pv_terminal_value_usd": 1185138550701.53,
+        "terminal_weight_of_ev": 0.4361295583365639,
+        "enterprise_value_usd": 2717400203787.4976,
+        "net_debt_usd": 10923000000.0,
+        "equity_value_usd": 2706477203787.4976,
+        "shares": 24514000000.0,
+        "intrinsic_per_share_usd": 110.40536851544006
+      },
+      "roic_sensitivity": [
+        {
+          "mature_incremental_roic": 0.08,
+          "valid": true,
+          "reinvestment_rate_terminal": 0.25,
+          "enterprise_value_usd": 2117967367895.1318,
+          "intrinsic_per_share_usd": 85.95269510871877
+        },
+        {
+          "mature_incremental_roic": 0.1,
+          "valid": true,
+          "reinvestment_rate_terminal": 0.19999999999999998,
+          "enterprise_value_usd": 2197387764540.6733,
+          "intrinsic_per_share_usd": 89.19249263851975
+        },
+        {
+          "mature_incremental_roic": 0.12,
+          "valid": true,
+          "reinvestment_rate_terminal": 0.16666666666666669,
+          "enterprise_value_usd": 2250334695637.701,
+          "intrinsic_per_share_usd": 91.35235765838709
+        },
+        {
+          "mature_incremental_roic": 0.15,
+          "valid": true,
+          "reinvestment_rate_terminal": 0.13333333333333333,
+          "enterprise_value_usd": 2303281626734.7285,
+          "intrinsic_per_share_usd": 93.5122226782544
+        },
+        {
+          "mature_incremental_roic": 0.2,
+          "valid": true,
+          "reinvestment_rate_terminal": 0.09999999999999999,
+          "enterprise_value_usd": 2356228557831.756,
+          "intrinsic_per_share_usd": 95.67208769812171
+        }
+      ],
+      "assumptions": {
+        "mature_incremental_roic": 0.12,
+        "transition_years": 5,
+        "label": "Mature incremental ROIC is an assumed parameter (not market-calibrated)."
+      }
+    },
+    "ttm": {
+      "asof": "2026-07-26",
+      "forecast": {
+        "base": {
+          "drivers": {
+            "revenue_growth": 0.25,
+            "operating_margin": 0.5897362474596465,
+            "normalized_tax_rate": 0.21,
+            "da_ratio": 0.01754441755607408,
+            "capex_ratio": 0.023441595287078815,
+            "nwc_ratio": 0.12654558252831832
+          },
+          "rows": [
+            {
+              "year": 1,
+              "revenue": 378712500000.0,
+              "revenue_growth": 0.25,
+              "operating_margin": 0.5897362474596465,
+              "ebit": 223340488616.06137,
+              "normalized_tax_rate": 0.21,
+              "nopat": 176438986006.68848,
+              "da": 6644290233.704704,
+              "da_ratio": 0.01754441755607408,
+              "capex": 8877625155.157835,
+              "capex_ratio": 0.023441595287078815,
+              "nwc": 47924393923.25575,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 20598393923.255753,
+              "fcff": 153607257161.9796
+            },
+            {
+              "year": 2,
+              "revenue": 473390625000.0,
+              "revenue_growth": 0.25,
+              "operating_margin": 0.5897362474596465,
+              "ebit": 279175610770.0767,
+              "normalized_tax_rate": 0.21,
+              "nopat": 220548732508.36063,
+              "da": 8305362792.13088,
+              "da_ratio": 0.01754441755607408,
+              "capex": 11097031443.947294,
+              "capex_ratio": 0.023441595287078815,
+              "nwc": 59905492404.069695,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 11981098480.813942,
+              "fcff": 205775965375.7303
+            },
+            {
+              "year": 3,
+              "revenue": 591738281250.0,
+              "revenue_growth": 0.25,
+              "operating_margin": 0.5897362474596465,
+              "ebit": 348969513462.5959,
+              "normalized_tax_rate": 0.21,
+              "nopat": 275685915635.45074,
+              "da": 10381703490.1636,
+              "da_ratio": 0.01754441755607408,
+              "capex": 13871289304.934118,
+              "capex_ratio": 0.023441595287078815,
+              "nwc": 74881865505.08711,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 14976373101.017418,
+              "fcff": 257219956719.66278
+            },
+            {
+              "year": 4,
+              "revenue": 739672851562.5,
+              "revenue_growth": 0.25,
+              "operating_margin": 0.5897362474596465,
+              "ebit": 436211891828.2449,
+              "normalized_tax_rate": 0.21,
+              "nopat": 344607394544.3135,
+              "da": 12977129362.7045,
+              "da_ratio": 0.01754441755607408,
+              "capex": 17339111631.16765,
+              "capex_ratio": 0.023441595287078815,
+              "nwc": 93602331881.35889,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 18720466376.271774,
+              "fcff": 321524945899.57855
+            },
+            {
+              "year": 5,
+              "revenue": 924591064453.125,
+              "revenue_growth": 0.25,
+              "operating_margin": 0.5897362474596465,
+              "ebit": 545264864785.3061,
+              "normalized_tax_rate": 0.21,
+              "nopat": 430759243180.39185,
+              "da": 16221411703.380627,
+              "da_ratio": 0.01754441755607408,
+              "capex": 21673889538.95956,
+              "capex_ratio": 0.023441595287078815,
+              "nwc": 117002914851.69861,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 23400582970.33972,
+              "fcff": 401906182374.4732
+            }
+          ],
+          "base_revenue": 302970000000.0,
+          "base_nwc": 27326000000.0
+        },
+        "bear": {
+          "drivers": {
+            "revenue_growth": 0.22,
+            "operating_margin": 0.5597362474596465,
+            "normalized_tax_rate": 0.21,
+            "da_ratio": 0.018421638433877785,
+            "capex_ratio": 0.026957834580140633,
+            "nwc_ratio": 0.12654558252831832
+          },
+          "rows": [
+            {
+              "year": 1,
+              "revenue": 369623400000.0,
+              "revenue_growth": 0.22,
+              "operating_margin": 0.5597362474596465,
+              "ebit": 206891614889.27588,
+              "normalized_tax_rate": 0.21,
+              "nopat": 163444375762.52795,
+              "da": 6809068631.500582,
+              "da_ratio": 0.018421638433877785,
+              "capex": 9964246474.149153,
+              "capex_ratio": 0.026957834580140633,
+              "nwc": 46774208469.09762,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 19448208469.09762,
+              "fcff": 140840989450.78177
+            },
+            {
+              "year": 2,
+              "revenue": 450940548000.0,
+              "revenue_growth": 0.22,
+              "operating_margin": 0.5597362474596465,
+              "ebit": 252407770164.91656,
+              "normalized_tax_rate": 0.21,
+              "nopat": 199402138430.2841,
+              "da": 8307063730.43071,
+              "da_ratio": 0.018421638433877785,
+              "capex": 12156380698.461967,
+              "capex_ratio": 0.026957834580140633,
+              "nwc": 57064534332.29909,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 10290325863.20147,
+              "fcff": 185262495599.05133
+            },
+            {
+              "year": 3,
+              "revenue": 550147468560.0,
+              "revenue_growth": 0.22,
+              "operating_margin": 0.5597362474596465,
+              "ebit": 307937479601.19824,
+              "normalized_tax_rate": 0.21,
+              "nopat": 243270608884.94662,
+              "da": 10134617751.125467,
+              "da_ratio": 0.018421638433877785,
+              "capex": 14830784452.1236,
+              "capex_ratio": 0.026957834580140633,
+              "nwc": 69618731885.40489,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 12554197553.105804,
+              "fcff": 226020244630.84268
+            },
+            {
+              "year": 4,
+              "revenue": 671179911643.2,
+              "revenue_growth": 0.22,
+              "operating_margin": 0.5597362474596465,
+              "ebit": 375683725113.4618,
+              "normalized_tax_rate": 0.21,
+              "nopat": 296790142839.6348,
+              "da": 12364233656.373068,
+              "da_ratio": 0.018421638433877785,
+              "capex": 18093557031.59079,
+              "capex_ratio": 0.026957834580140633,
+              "nwc": 84934852900.19395,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 15316121014.789062,
+              "fcff": 275744698449.62805
+            },
+            {
+              "year": 5,
+              "revenue": 818839492204.704,
+              "revenue_growth": 0.22,
+              "operating_margin": 0.5597362474596465,
+              "ebit": 458334144638.4234,
+              "normalized_tax_rate": 0.21,
+              "nopat": 362083974264.3545,
+              "da": 15084365060.775145,
+              "da_ratio": 0.018421638433877785,
+              "capex": 22074139578.540764,
+              "capex_ratio": 0.026957834580140633,
+              "nwc": 103620520538.23663,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 18685667638.04268,
+              "fcff": 336408532108.5462
+            }
+          ],
+          "base_revenue": 302970000000.0,
+          "base_nwc": 27326000000.0
+        },
+        "bull": {
+          "drivers": {
+            "revenue_growth": 0.28,
+            "operating_margin": 0.6197362474596465,
+            "normalized_tax_rate": 0.21,
+            "da_ratio": 0.016667196678270373,
+            "capex_ratio": 0.021097435758370933,
+            "nwc_ratio": 0.12654558252831832
+          },
+          "rows": [
+            {
+              "year": 1,
+              "revenue": 387801600000.0,
+              "revenue_growth": 0.28,
+              "operating_margin": 0.6197362474596465,
+              "ebit": 240334708342.84686,
+              "normalized_tax_rate": 0.21,
+              "nopat": 189864419590.84903,
+              "da": 6463565539.347936,
+              "da_ratio": 0.016667196678270373,
+              "capex": 8181619342.993462,
+              "capex_ratio": 0.021097435758370933,
+              "nwc": 49074579377.413895,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 21748579377.413895,
+              "fcff": 166397786409.7896
+            },
+            {
+              "year": 2,
+              "revenue": 496386048000.0,
+              "revenue_growth": 0.28,
+              "operating_margin": 0.6197362474596465,
+              "ebit": 307628426678.844,
+              "normalized_tax_rate": 0.21,
+              "nopat": 243026457076.28677,
+              "da": 8273363890.365357,
+              "da_ratio": 0.016667196678270373,
+              "capex": 10472472759.03163,
+              "capex_ratio": 0.021097435758370933,
+              "nwc": 62815461603.08978,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 13740882225.675888,
+              "fcff": 227086465981.94464
+            },
+            {
+              "year": 3,
+              "revenue": 635374141440.0,
+              "revenue_growth": 0.28,
+              "operating_margin": 0.6197362474596465,
+              "ebit": 393764386148.9203,
+              "normalized_tax_rate": 0.21,
+              "nopat": 311073865057.64703,
+              "da": 10589905779.667658,
+              "da_ratio": 0.016667196678270373,
+              "capex": 13404765131.560488,
+              "capex_ratio": 0.021097435758370933,
+              "nwc": 80403790851.95493,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 17588329248.865143,
+              "fcff": 290670676456.88904
+            },
+            {
+              "year": 4,
+              "revenue": 813278901043.2001,
+              "revenue_growth": 0.28,
+              "operating_margin": 0.6197362474596465,
+              "ebit": 504018414270.618,
+              "normalized_tax_rate": 0.21,
+              "nopat": 398174547273.7882,
+              "da": 13555079397.974604,
+              "da_ratio": 0.016667196678270373,
+              "capex": 17158099368.397425,
+              "capex_ratio": 0.021097435758370933,
+              "nwc": 102916852290.5023,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 22513061438.54738,
+              "fcff": 372058465864.81805
+            },
+            {
+              "year": 5,
+              "revenue": 1040996993335.2961,
+              "revenue_growth": 0.28,
+              "operating_margin": 0.6197362474596465,
+              "ebit": 645143570266.3911,
+              "normalized_tax_rate": 0.21,
+              "nopat": 509663420510.449,
+              "da": 17350501629.407494,
+              "da_ratio": 0.016667196678270373,
+              "capex": 21962367191.548706,
+              "capex_ratio": 0.021097435758370933,
+              "nwc": 131733570931.84296,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 28816718641.340652,
+              "fcff": 476234836306.9671
+            }
+          ],
+          "base_revenue": 302970000000.0,
+          "base_nwc": 27326000000.0
+        }
+      },
+      "bear": {
+        "years": 5,
+        "forecast_fcff_usd": [
+          140840989450.78177,
+          185262495599.05133,
+          226020244630.84268,
+          275744698449.62805,
+          336408532108.5462
+        ],
+        "pv_forecast_fcff_usd": [
+          123241745116.58928,
+          141855132497.90106,
+          151437578393.702,
+          161667327405.92212,
+          172588105461.01926
+        ],
+        "pv_terminal_value_usd": 1370683358400.7505,
+        "terminal_weight_of_ev": 0.6460997611734208,
+        "enterprise_value_usd": 2121473247275.8843,
+        "net_debt_usd": 10923000000.0,
+        "equity_value_usd": 2110550247275.8843,
+        "shares": 24514000000.0,
+        "intrinsic_per_share_usd": 86.09571050321793,
+        "wacc": 0.14280262193255397,
+        "terminal_growth": 0.015,
+        "upside_vs_price_pct": -47.836589572058784
+      },
+      "base": {
+        "years": 5,
+        "forecast_fcff_usd": [
+          153607257161.9796,
+          205775965375.7303,
+          257219956719.66278,
+          321524945899.57855,
+          401906182374.4732
+        ],
+        "pv_forecast_fcff_usd": [
+          134412762286.29901,
+          157562256402.0302,
+          172341939651.3788,
+          188507989419.83673,
+          206190449910.17062
+        ],
+        "pv_terminal_value_usd": 1712620264931.1792,
+        "terminal_weight_of_ev": 0.6659653580939509,
+        "enterprise_value_usd": 2571635662600.8945,
+        "net_debt_usd": 10923000000.0,
+        "equity_value_usd": 2560712662600.8945,
+        "shares": 24514000000.0,
+        "intrinsic_per_share_usd": 104.4591932202372,
+        "wacc": 0.14280262193255397,
+        "terminal_growth": 0.02,
+        "upside_vs_price_pct": -36.710577831688994
+      },
+      "bull": {
+        "years": 5,
+        "forecast_fcff_usd": [
+          166397786409.7896,
+          227086465981.94464,
+          290670676456.88904,
+          372058465864.81805,
+          476234836306.9671
+        ],
+        "pv_forecast_fcff_usd": [
+          145605009313.33188,
+          173879665261.9086,
+          194754516015.08344,
+          218135464265.6912,
+          244323375621.86948
+        ],
+        "pv_terminal_value_usd": 2125856419017.539,
+        "terminal_weight_of_ev": 0.6851955231158868,
+        "enterprise_value_usd": 3102554449495.424,
+        "net_debt_usd": 10923000000.0,
+        "equity_value_usd": 3091631449495.424,
+        "shares": 24514000000.0,
+        "intrinsic_per_share_usd": 126.11697191382164,
+        "wacc": 0.14280262193255397,
+        "terminal_growth": 0.025,
+        "upside_vs_price_pct": -23.588627941877238
+      },
+      "multistage": {
+        "bear": {
+          "case": "bear",
+          "wacc": 0.14280262193255397,
+          "terminal_growth": 0.015,
+          "mature_incremental_roic": 0.12,
+          "transition_years": 5,
+          "sustainable_margin": 0.5597362474596465,
+          "normalized_tax_rate": 0.21,
+          "reinvestment_rate_explicit": 0.07091018653331194,
+          "reinvestment_rate_terminal": 0.125,
+          "explicit_rows": [
+            {
+              "year": 1,
+              "revenue": 369623400000.0,
+              "revenue_growth": 0.22,
+              "operating_margin": 0.5597362474596465,
+              "ebit": 206891614889.27588,
+              "normalized_tax_rate": 0.21,
+              "nopat": 163444375762.52795,
+              "da": 6809068631.500582,
+              "da_ratio": 0.018421638433877785,
+              "capex": 9964246474.149153,
+              "capex_ratio": 0.026957834580140633,
+              "nwc": 46774208469.09762,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 19448208469.09762,
+              "fcff": 140840989450.78177
+            },
+            {
+              "year": 2,
+              "revenue": 450940548000.0,
+              "revenue_growth": 0.22,
+              "operating_margin": 0.5597362474596465,
+              "ebit": 252407770164.91656,
+              "normalized_tax_rate": 0.21,
+              "nopat": 199402138430.2841,
+              "da": 8307063730.43071,
+              "da_ratio": 0.018421638433877785,
+              "capex": 12156380698.461967,
+              "capex_ratio": 0.026957834580140633,
+              "nwc": 57064534332.29909,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 10290325863.20147,
+              "fcff": 185262495599.05133
+            },
+            {
+              "year": 3,
+              "revenue": 550147468560.0,
+              "revenue_growth": 0.22,
+              "operating_margin": 0.5597362474596465,
+              "ebit": 307937479601.19824,
+              "normalized_tax_rate": 0.21,
+              "nopat": 243270608884.94662,
+              "da": 10134617751.125467,
+              "da_ratio": 0.018421638433877785,
+              "capex": 14830784452.1236,
+              "capex_ratio": 0.026957834580140633,
+              "nwc": 69618731885.40489,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 12554197553.105804,
+              "fcff": 226020244630.84268
+            },
+            {
+              "year": 4,
+              "revenue": 671179911643.2,
+              "revenue_growth": 0.22,
+              "operating_margin": 0.5597362474596465,
+              "ebit": 375683725113.4618,
+              "normalized_tax_rate": 0.21,
+              "nopat": 296790142839.6348,
+              "da": 12364233656.373068,
+              "da_ratio": 0.018421638433877785,
+              "capex": 18093557031.59079,
+              "capex_ratio": 0.026957834580140633,
+              "nwc": 84934852900.19395,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 15316121014.789062,
+              "fcff": 275744698449.62805
+            },
+            {
+              "year": 5,
+              "revenue": 818839492204.704,
+              "revenue_growth": 0.22,
+              "operating_margin": 0.5597362474596465,
+              "ebit": 458334144638.4234,
+              "normalized_tax_rate": 0.21,
+              "nopat": 362083974264.3545,
+              "da": 15084365060.775145,
+              "da_ratio": 0.018421638433877785,
+              "capex": 22074139578.540764,
+              "capex_ratio": 0.026957834580140633,
+              "nwc": 103620520538.23663,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 18685667638.04268,
+              "fcff": 336408532108.5462
+            }
+          ],
+          "transition_rows": [
+            {
+              "year": 6,
+              "revenue_growth": 0.179,
+              "operating_margin": 0.5597362474596465,
+              "reinvestment_rate": 0.08172814922664955,
+              "revenue": 965411761309.3461,
+              "nopat": 426897005657.674,
+              "fcff": 392007503474.8738
+            },
+            {
+              "year": 7,
+              "revenue_growth": 0.13799999999999998,
+              "operating_margin": 0.5597362474596465,
+              "reinvestment_rate": 0.09254611191998716,
+              "revenue": 1098638584370.0358,
+              "nopat": 485808792438.433,
+              "fcff": 440849077561.7119
+            },
+            {
+              "year": 8,
+              "revenue_growth": 0.097,
+              "operating_margin": 0.5597362474596465,
+              "reinvestment_rate": 0.10336407461332478,
+              "revenue": 1205206527053.9292,
+              "nopat": 532932245304.961,
+              "fcff": 477846196937.4123
+            },
+            {
+              "year": 9,
+              "revenue_growth": 0.055999999999999966,
+              "operating_margin": 0.5597362474596465,
+              "reinvestment_rate": 0.11418203730666239,
+              "revenue": 1272698092568.9492,
+              "nopat": 562776451042.0388,
+              "fcff": 498517489313.84564
+            },
+            {
+              "year": 10,
+              "revenue_growth": 0.014999999999999986,
+              "operating_margin": 0.5597362474596465,
+              "reinvestment_rate": 0.125,
+              "revenue": 1291788563957.4834,
+              "nopat": 571218097807.6694,
+              "fcff": 499815835581.71075
+            }
+          ],
+          "terminal": {
+            "year": 11,
+            "revenue_usd": 1311165392416.8455,
+            "nopat_usd": 579786369274.7843,
+            "fcff_usd": 507313073115.4363,
+            "reinvestment_rate": 0.125,
+            "terminal_value_usd": 3969504423650.741,
+            "pv_terminal_value_usd": 1044777976137.4885
+          },
+          "forecast_fcff_usd": [
+            140840989450.78177,
+            185262495599.05133,
+            226020244630.84268,
+            275744698449.62805,
+            336408532108.5462,
+            392007503474.8738,
+            440849077561.7119,
+            477846196937.4123,
+            498517489313.84564,
+            499815835581.71075
+          ],
+          "pv_forecast_fcff_usd": 1545703351200.317,
+          "pv_terminal_value_usd": 1044777976137.4885,
+          "terminal_weight_of_ev": 0.40331422778916126,
+          "enterprise_value_usd": 2590481327337.8057,
+          "net_debt_usd": 10923000000.0,
+          "equity_value_usd": 2579558327337.8057,
+          "shares": 24514000000.0,
+          "intrinsic_per_share_usd": 105.22796472782107
+        },
+        "base": {
+          "case": "base",
+          "wacc": 0.14280262193255397,
+          "terminal_growth": 0.02,
+          "mature_incremental_roic": 0.12,
+          "transition_years": 5,
+          "sustainable_margin": 0.5897362474596465,
+          "normalized_tax_rate": 0.21,
+          "reinvestment_rate_explicit": 0.06698187273450026,
+          "reinvestment_rate_terminal": 0.16666666666666669,
+          "explicit_rows": [
+            {
+              "year": 1,
+              "revenue": 378712500000.0,
+              "revenue_growth": 0.25,
+              "operating_margin": 0.5897362474596465,
+              "ebit": 223340488616.06137,
+              "normalized_tax_rate": 0.21,
+              "nopat": 176438986006.68848,
+              "da": 6644290233.704704,
+              "da_ratio": 0.01754441755607408,
+              "capex": 8877625155.157835,
+              "capex_ratio": 0.023441595287078815,
+              "nwc": 47924393923.25575,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 20598393923.255753,
+              "fcff": 153607257161.9796
+            },
+            {
+              "year": 2,
+              "revenue": 473390625000.0,
+              "revenue_growth": 0.25,
+              "operating_margin": 0.5897362474596465,
+              "ebit": 279175610770.0767,
+              "normalized_tax_rate": 0.21,
+              "nopat": 220548732508.36063,
+              "da": 8305362792.13088,
+              "da_ratio": 0.01754441755607408,
+              "capex": 11097031443.947294,
+              "capex_ratio": 0.023441595287078815,
+              "nwc": 59905492404.069695,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 11981098480.813942,
+              "fcff": 205775965375.7303
+            },
+            {
+              "year": 3,
+              "revenue": 591738281250.0,
+              "revenue_growth": 0.25,
+              "operating_margin": 0.5897362474596465,
+              "ebit": 348969513462.5959,
+              "normalized_tax_rate": 0.21,
+              "nopat": 275685915635.45074,
+              "da": 10381703490.1636,
+              "da_ratio": 0.01754441755607408,
+              "capex": 13871289304.934118,
+              "capex_ratio": 0.023441595287078815,
+              "nwc": 74881865505.08711,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 14976373101.017418,
+              "fcff": 257219956719.66278
+            },
+            {
+              "year": 4,
+              "revenue": 739672851562.5,
+              "revenue_growth": 0.25,
+              "operating_margin": 0.5897362474596465,
+              "ebit": 436211891828.2449,
+              "normalized_tax_rate": 0.21,
+              "nopat": 344607394544.3135,
+              "da": 12977129362.7045,
+              "da_ratio": 0.01754441755607408,
+              "capex": 17339111631.16765,
+              "capex_ratio": 0.023441595287078815,
+              "nwc": 93602331881.35889,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 18720466376.271774,
+              "fcff": 321524945899.57855
+            },
+            {
+              "year": 5,
+              "revenue": 924591064453.125,
+              "revenue_growth": 0.25,
+              "operating_margin": 0.5897362474596465,
+              "ebit": 545264864785.3061,
+              "normalized_tax_rate": 0.21,
+              "nopat": 430759243180.39185,
+              "da": 16221411703.380627,
+              "da_ratio": 0.01754441755607408,
+              "capex": 21673889538.95956,
+              "capex_ratio": 0.023441595287078815,
+              "nwc": 117002914851.69861,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 23400582970.33972,
+              "fcff": 401906182374.4732
+            }
+          ],
+          "transition_rows": [
+            {
+              "year": 6,
+              "revenue_growth": 0.204,
+              "operating_margin": 0.5897362474596465,
+              "reinvestment_rate": 0.08691883152093355,
+              "revenue": 1113207641601.5625,
+              "nopat": 518634128789.1918,
+              "fcff": 473555056327.9579
+            },
+            {
+              "year": 7,
+              "revenue_growth": 0.15799999999999997,
+              "operating_margin": 0.5897362474596465,
+              "reinvestment_rate": 0.10685579030736683,
+              "revenue": 1289094448974.6094,
+              "nopat": 600578321137.884,
+              "fcff": 536403049991.2239
+            },
+            {
+              "year": 8,
+              "revenue_growth": 0.11199999999999999,
+              "operating_margin": 0.5897362474596465,
+              "reinvestment_rate": 0.12679274909380012,
+              "revenue": 1433473027259.7659,
+              "nopat": 667843093105.3271,
+              "fcff": 583165431367.196
+            },
+            {
+              "year": 9,
+              "revenue_growth": 0.06599999999999998,
+              "operating_margin": 0.5897362474596465,
+              "reinvestment_rate": 0.1467297078802334,
+              "revenue": 1528082247058.9104,
+              "nopat": 711920737250.2787,
+              "fcff": 607460815439.6649
+            },
+            {
+              "year": 10,
+              "revenue_growth": 0.01999999999999999,
+              "operating_margin": 0.5897362474596465,
+              "reinvestment_rate": 0.16666666666666669,
+              "revenue": 1558643892000.0886,
+              "nopat": 726159151995.2843,
+              "fcff": 605132626662.7368
+            }
+          ],
+          "terminal": {
+            "year": 11,
+            "revenue_usd": 1589816769840.0903,
+            "nopat_usd": 740682335035.1901,
+            "fcff_usd": 617235279195.9917,
+            "reinvestment_rate": 0.16666666666666669,
+            "terminal_value_usd": 5026238605353.162,
+            "pv_terminal_value_usd": 1322911587249.3176
+          },
+          "forecast_fcff_usd": [
+            153607257161.9796,
+            205775965375.7303,
+            257219956719.66278,
+            321524945899.57855,
+            401906182374.4732,
+            473555056327.9579,
+            536403049991.2239,
+            583165431367.196,
+            607460815439.6649,
+            605132626662.7368
+          ],
+          "pv_forecast_fcff_usd": 1824764350199.7961,
+          "pv_terminal_value_usd": 1322911587249.3176,
+          "terminal_weight_of_ev": 0.42028201553728217,
+          "enterprise_value_usd": 3147675937449.114,
+          "net_debt_usd": 10923000000.0,
+          "equity_value_usd": 3136752937449.114,
+          "shares": 24514000000.0,
+          "intrinsic_per_share_usd": 127.95761350449187
+        },
+        "bull": {
+          "case": "bull",
+          "wacc": 0.14280262193255397,
+          "terminal_growth": 0.025,
+          "mature_incremental_roic": 0.12,
+          "transition_years": 5,
+          "sustainable_margin": 0.6197362474596465,
+          "normalized_tax_rate": 0.21,
+          "reinvestment_rate_explicit": 0.06558952998824549,
+          "reinvestment_rate_terminal": 0.20833333333333334,
+          "explicit_rows": [
+            {
+              "year": 1,
+              "revenue": 387801600000.0,
+              "revenue_growth": 0.28,
+              "operating_margin": 0.6197362474596465,
+              "ebit": 240334708342.84686,
+              "normalized_tax_rate": 0.21,
+              "nopat": 189864419590.84903,
+              "da": 6463565539.347936,
+              "da_ratio": 0.016667196678270373,
+              "capex": 8181619342.993462,
+              "capex_ratio": 0.021097435758370933,
+              "nwc": 49074579377.413895,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 21748579377.413895,
+              "fcff": 166397786409.7896
+            },
+            {
+              "year": 2,
+              "revenue": 496386048000.0,
+              "revenue_growth": 0.28,
+              "operating_margin": 0.6197362474596465,
+              "ebit": 307628426678.844,
+              "normalized_tax_rate": 0.21,
+              "nopat": 243026457076.28677,
+              "da": 8273363890.365357,
+              "da_ratio": 0.016667196678270373,
+              "capex": 10472472759.03163,
+              "capex_ratio": 0.021097435758370933,
+              "nwc": 62815461603.08978,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 13740882225.675888,
+              "fcff": 227086465981.94464
+            },
+            {
+              "year": 3,
+              "revenue": 635374141440.0,
+              "revenue_growth": 0.28,
+              "operating_margin": 0.6197362474596465,
+              "ebit": 393764386148.9203,
+              "normalized_tax_rate": 0.21,
+              "nopat": 311073865057.64703,
+              "da": 10589905779.667658,
+              "da_ratio": 0.016667196678270373,
+              "capex": 13404765131.560488,
+              "capex_ratio": 0.021097435758370933,
+              "nwc": 80403790851.95493,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 17588329248.865143,
+              "fcff": 290670676456.88904
+            },
+            {
+              "year": 4,
+              "revenue": 813278901043.2001,
+              "revenue_growth": 0.28,
+              "operating_margin": 0.6197362474596465,
+              "ebit": 504018414270.618,
+              "normalized_tax_rate": 0.21,
+              "nopat": 398174547273.7882,
+              "da": 13555079397.974604,
+              "da_ratio": 0.016667196678270373,
+              "capex": 17158099368.397425,
+              "capex_ratio": 0.021097435758370933,
+              "nwc": 102916852290.5023,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 22513061438.54738,
+              "fcff": 372058465864.81805
+            },
+            {
+              "year": 5,
+              "revenue": 1040996993335.2961,
+              "revenue_growth": 0.28,
+              "operating_margin": 0.6197362474596465,
+              "ebit": 645143570266.3911,
+              "normalized_tax_rate": 0.21,
+              "nopat": 509663420510.449,
+              "da": 17350501629.407494,
+              "da_ratio": 0.016667196678270373,
+              "capex": 21962367191.548706,
+              "capex_ratio": 0.021097435758370933,
+              "nwc": 131733570931.84296,
+              "nwc_ratio": 0.12654558252831832,
+              "change_in_nwc": 28816718641.340652,
+              "fcff": 476234836306.9671
+            }
+          ],
+          "transition_rows": [
+            {
+              "year": 6,
+              "revenue_growth": 0.22900000000000004,
+              "operating_margin": 0.6197362474596465,
+              "reinvestment_rate": 0.09413829065726306,
+              "revenue": 1279385304809.079,
+              "nopat": 626376343807.3419,
+              "fcff": 567410345493.1726
+            },
+            {
+              "year": 7,
+              "revenue_growth": 0.17800000000000002,
+              "operating_margin": 0.6197362474596465,
+              "reinvestment_rate": 0.12268705132628063,
+              "revenue": 1507115889065.0952,
+              "nopat": 737871333005.0487,
+              "fcff": 647344074900.4672
+            },
+            {
+              "year": 8,
+              "revenue_growth": 0.12700000000000003,
+              "operating_margin": 0.6197362474596465,
+              "reinvestment_rate": 0.1512358119952982,
+              "revenue": 1698519606976.3623,
+              "nopat": 831580992296.69,
+              "fcff": 705816165686.8442
+            },
+            {
+              "year": 9,
+              "revenue_growth": 0.07600000000000001,
+              "operating_margin": 0.6197362474596465,
+              "reinvestment_rate": 0.17978457266431577,
+              "revenue": 1827607097106.566,
+              "nopat": 894781147711.2384,
+              "fcff": 733913301441.8873
+            },
+            {
+              "year": 10,
+              "revenue_growth": 0.025000000000000022,
+              "operating_margin": 0.6197362474596465,
+              "reinvestment_rate": 0.20833333333333334,
+              "revenue": 1873297274534.23,
+              "nopat": 917150676404.0192,
+              "fcff": 726077618819.8485
+            }
+          ],
+          "terminal": {
+            "year": 11,
+            "revenue_usd": 1920129706397.5854,
+            "nopat_usd": 940079443314.1196,
+            "fcff_usd": 744229559290.3447,
+            "reinvestment_rate": 0.20833333333333334,
+            "terminal_value_usd": 6317597580437.909,
+            "pv_terminal_value_usd": 1662798704748.7822
+          },
+          "forecast_fcff_usd": [
+            166397786409.7896,
+            227086465981.94464,
+            290670676456.88904,
+            372058465864.81805,
+            476234836306.9671,
+            567410345493.1726,
+            647344074900.4672,
+            705816165686.8442,
+            733913301441.8873,
+            726077618819.8485
+          ],
+          "pv_forecast_fcff_usd": 2140189577003.5293,
+          "pv_terminal_value_usd": 1662798704748.7822,
+          "terminal_weight_of_ev": 0.4372347694909569,
+          "enterprise_value_usd": 3802988281752.3115,
+          "net_debt_usd": 10923000000.0,
+          "equity_value_usd": 3792065281752.3115,
+          "shares": 24514000000.0,
+          "intrinsic_per_share_usd": 154.68978060505472
+        },
+        "roic_sensitivity": [
+          {
+            "mature_incremental_roic": 0.08,
+            "valid": true,
+            "reinvestment_rate_terminal": 0.25,
+            "enterprise_value_usd": 2961959068319.243,
+            "intrinsic_per_share_usd": 120.38166224684846
+          },
+          {
+            "mature_incremental_roic": 0.1,
+            "valid": true,
+            "reinvestment_rate_terminal": 0.19999999999999998,
+            "enterprise_value_usd": 3073389189797.165,
+            "intrinsic_per_share_usd": 124.92723300143449
+          },
+          {
+            "mature_incremental_roic": 0.12,
+            "valid": true,
+            "reinvestment_rate_terminal": 0.16666666666666669,
+            "enterprise_value_usd": 3147675937449.114,
+            "intrinsic_per_share_usd": 127.95761350449187
+          },
+          {
+            "mature_incremental_roic": 0.15,
+            "valid": true,
+            "reinvestment_rate_terminal": 0.13333333333333333,
+            "enterprise_value_usd": 3221962685101.0625,
+            "intrinsic_per_share_usd": 130.98799400754925
+          },
+          {
+            "mature_incremental_roic": 0.2,
+            "valid": true,
+            "reinvestment_rate_terminal": 0.09999999999999999,
+            "enterprise_value_usd": 3296249432753.0107,
+            "intrinsic_per_share_usd": 134.01837451060663
+          }
+        ],
+        "assumptions": {
+          "mature_incremental_roic": 0.12,
+          "transition_years": 5,
+          "label": "Mature incremental ROIC is an assumed parameter (not market-calibrated)."
+        }
+      },
+      "sensitivity": [
+        {
+          "wacc": 0.127803,
+          "terminal_growth": 0.015,
+          "intrinsic_per_share_usd": 116.96906643316915
+        },
+        {
+          "wacc": 0.132803,
+          "terminal_growth": 0.015,
+          "intrinsic_per_share_usd": 111.32600110667147
+        },
+        {
+          "wacc": 0.142803,
+          "terminal_growth": 0.015,
+          "intrinsic_per_share_usd": 101.39654474115648
+        },
+        {
+          "wacc": 0.152803,
+          "terminal_growth": 0.015,
+          "intrinsic_per_share_usd": 92.94631744464175
+        },
+        {
+          "wacc": 0.157803,
+          "terminal_growth": 0.015,
+          "intrinsic_per_share_usd": 89.17828230561351
+        },
+        {
+          "wacc": 0.127803,
+          "terminal_growth": 0.02,
+          "intrinsic_per_share_usd": 121.13580287321697
+        },
+        {
+          "wacc": 0.132803,
+          "terminal_growth": 0.02,
+          "intrinsic_per_share_usd": 115.07215787032298
+        },
+        {
+          "wacc": 0.142803,
+          "terminal_growth": 0.02,
+          "intrinsic_per_share_usd": 104.458825442138
+        },
+        {
+          "wacc": 0.152803,
+          "terminal_growth": 0.02,
+          "intrinsic_per_share_usd": 95.48257620013015
+        },
+        {
+          "wacc": 0.157803,
+          "terminal_growth": 0.02,
+          "intrinsic_per_share_usd": 91.49645520136424
+        },
+        {
+          "wacc": 0.127803,
+          "terminal_growth": 0.025,
+          "intrinsic_per_share_usd": 125.70785204149723
+        },
+        {
+          "wacc": 0.132803,
+          "terminal_growth": 0.025,
+          "intrinsic_per_share_usd": 119.16581486714536
+        },
+        {
+          "wacc": 0.142803,
+          "terminal_growth": 0.025,
+          "intrinsic_per_share_usd": 107.78105543991005
+        },
+        {
+          "wacc": 0.152803,
+          "terminal_growth": 0.025,
+          "intrinsic_per_share_usd": 98.21728559883417
+        },
+        {
+          "wacc": 0.157803,
+          "terminal_growth": 0.025,
+          "intrinsic_per_share_usd": 93.98918536583261
+        }
+      ]
+    },
+    "wacc_basis": "company-specific",
+    "shares_outstanding": 24100000000.0,
+    "diluted_shares": 24514000000.0,
+    "limitations": [
+      "Driver-based FCFF forecast; drivers are derived from historical ratios/trends, not forward guidance.",
+      "Normalized operating tax rate is a documented baseline, separate from the WACC marginal tax rate.",
+      "Operating NWC ratio uses the latest fiscal-year-end balance sheet (a single point rather than a multi-year average).",
+      "The model assumes driver ratios are stable over five years; scenario spreads are rule-based.",
+      "Forecast cash flows are discounted using full-year periods from the valuation date (a rolling-forward simplification; a fractional fiscal-stub adjustment is not applied). The intrinsic value and the market price are therefore non-contemporaneous and are compared as approximations.",
+      "No automatic buy/sell instruction or live trading is provided."
+    ]
+  },
+  "wacc": {
+    "available": true,
+    "wacc": 0.14280262193255397,
+    "calculation": {
+      "risk_free_rate": 0.049180002212524415,
+      "beta": 2.124866483376435,
+      "equity_risk_premium": 0.0446,
+      "cost_of_equity": 0.14394904737111341,
+      "pre_tax_cost_of_debt": 0.007762392855002098,
+      "marginal_tax_rate": 0.21,
+      "after_tax_cost_of_debt": 0.006132290355451657,
+      "equity_value": 3977705073547.3633,
+      "debt_value": 33366000000.0,
+      "equity_weight": 0.9916815236159624,
+      "debt_weight": 0.00831847638403758,
+      "wacc": 0.14280262193255397
+    },
+    "inputs": {
+      "risk_free_rate": {
+        "value": 0.049180002212524415
+      },
+      "beta": {
+        "value": 2.124866483376435
+      },
+      "equity_risk_premium": {
+        "value": 0.0446
+      },
+      "equity_value": {
+        "value": 3977705073547.3633
+      },
+      "debt_value": {
+        "value": 33366000000.0
+      },
+      "pre_tax_cost_of_debt": {
+        "value": 0.007762392855002098
+      },
+      "marginal_tax_rate": {
+        "value": 0.21
+      }
+    }
+  },
+  "forecast_history": {
+    "ticker": "NVDA",
+    "company": "NVIDIA CORP",
+    "cik": 1045810,
+    "fiscal_years": [
+      "2012-01-29",
+      "2022-01-30",
+      "2023-01-29",
+      "2024-01-28",
+      "2025-01-26",
+      "2026-01-25"
+    ],
+    "revenue": [
+      3997930000.0,
+      26914000000.0,
+      26974000000.0,
+      60922000000.0,
+      130497000000.0,
+      215938000000.0
+    ],
+    "operating_income": [
+      648299000.0,
+      10041000000.0,
+      4224000000.0,
+      32972000000.0,
+      81453000000.0,
+      130387000000.0
+    ],
+    "capex": [
+      138735000.0,
+      976000000.0,
+      1833000000.0,
+      1069000000.0,
+      3236000000.0,
+      6042000000.0
+    ],
+    "da": [
+      204200000.0,
+      1174000000.0,
+      1543000000.0,
+      1508000000.0,
+      1893000000.0,
+      2888000000.0
+    ],
+    "da_detail": [
+      {
+        "tag": "Depreciation",
+        "years_present": [
+          "2012-01-29",
+          "2022-01-30",
+          "2023-01-29",
+          "2024-01-28",
+          "2025-01-26",
+          "2026-01-25"
+        ]
+      },
+      {
+        "tag": "AmortizationOfIntangibleAssets",
+        "years_present": [
+          "2012-01-29",
+          "2022-01-30",
+          "2023-01-29",
+          "2024-01-28",
+          "2025-01-26",
+          "2026-01-25"
+        ]
+      }
+    ],
+    "finance_lease_amortization_present": false,
+    "finance_lease_additions_available": false,
+    "effective_tax_rate": [
+      0.12406767601854699,
+      0.019012171813700834,
+      null,
+      0.1199952687917677,
+      0.13264941803727417,
+      0.1511700247437257
+    ],
+    "nwc": [
+      -253518000.0,
+      2620000000.0,
+      3319000000.0,
+      5136000000.0,
+      14261000000.0,
+      27326000000.0
+    ],
+    "nwc_latest": 27326000000.0,
+    "asof": "2026-01-25",
+    "ttm": {
+      "revenue": 302970000000.0,
+      "operating_income": 197579000000.0,
+      "operating_cash_flow": 134360000000.0,
+      "capex": 7354000000.0,
+      "asof": "2026-07-26",
+      "basis": "ttm"
+    },
+    "units": "USD",
+    "limitations": [],
+    "warnings": []
+  },
+  "stock": {
+    "ticker": "NVDA",
+    "company": "NVIDIA CORP",
+    "shares": 24100000000.0,
+    "net_debt": 10923000000.0,
+    "diluted_shares": 24514000000.0,
+    "total_debt": 33366000000.0,
+    "cash_and_equivalents": 22443000000.0,
+    "short_term_investments": null,
+    "restricted_investments": null,
+    "long_term_investments": null,
+    "restricted_in_short_term": null,
+    "fcff_history": [
+      {
+        "year_end": "2023-01-29",
+        "fcff_usd": 4008660000.0
+      },
+      {
+        "year_end": "2024-01-28",
+        "fcff_usd": 27242761192.264473
+      },
+      {
+        "year_end": "2025-01-26",
+        "fcff_usd": 61066368243.162834
+      },
+      {
+        "year_end": "2026-01-25",
+        "fcff_usd": 96895846963.59137
+      }
+    ],
+    "financial_asof": "2026-01-25",
+    "balance_sheet_asof": "2026-07-26",
+    "share_count_asof": "2026-08-21",
+    "ebit": 130387000000.0,
+    "depreciation": 2843000000.0,
+    "net_income": 120067000000.0,
+    "source": {
+      "provider": "SEC EDGAR XBRL companyfacts",
+      "cik": 1045810,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+      "units": "USD (except shares)",
+      "annual_records": [
+        {
+          "year_end": "2023-01-29",
+          "cfo": {
+            "value": 5641000000.0,
+            "end": "2023-01-29",
+            "start": "2022-01-31",
+            "filed": "2025-02-26",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "form": "10-K"
+          },
+          "capex": {
+            "value": 1833000000.0,
+            "end": "2023-01-29",
+            "start": "2022-01-31",
+            "filed": "2025-02-26",
+            "tag": "PaymentsToAcquireProductiveAssets",
+            "form": "10-K"
+          },
+          "interest": {
+            "value": 262000000.0,
+            "end": "2023-01-29",
+            "start": "2022-01-31",
+            "filed": "2025-02-26",
+            "tag": "InterestExpenseNonoperating",
+            "form": "10-K"
+          },
+          "cash_interest": {
+            "value": 254000000.0,
+            "end": "2023-01-29",
+            "start": "2022-01-31",
+            "filed": "2025-02-26",
+            "tag": "InterestPaidNet",
+            "form": "10-K"
+          },
+          "interest_addback": 254000000.0,
+          "interest_addback_note": "cash interest paid",
+          "tax": {
+            "value": -187000000.0,
+            "end": "2023-01-29",
+            "start": "2022-01-31",
+            "filed": "2025-02-26",
+            "tag": "IncomeTaxExpenseBenefit",
+            "form": "10-K"
+          },
+          "pretax": {
+            "value": 4181000000.0,
+            "end": "2023-01-29",
+            "start": "2022-01-31",
+            "filed": "2025-02-26",
+            "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+            "form": "10-K"
+          },
+          "tax_rate": 0.21,
+          "tax_rate_note": "21% explicit policy fallback; effective tax data missing/out of range",
+          "derived_fcff_usd": 4008660000.0
+        },
+        {
+          "year_end": "2024-01-28",
+          "cfo": {
+            "value": 28090000000.0,
+            "end": "2024-01-28",
+            "start": "2023-01-30",
+            "filed": "2026-02-25",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "form": "10-K"
+          },
+          "capex": {
+            "value": 1069000000.0,
+            "end": "2024-01-28",
+            "start": "2023-01-30",
+            "filed": "2026-02-25",
+            "tag": "PaymentsToAcquireProductiveAssets",
+            "form": "10-K"
+          },
+          "interest": {
+            "value": 257000000.0,
+            "end": "2024-01-28",
+            "start": "2023-01-30",
+            "filed": "2026-02-25",
+            "tag": "InterestExpenseNonoperating",
+            "form": "10-K"
+          },
+          "cash_interest": {
+            "value": 252000000.0,
+            "end": "2024-01-28",
+            "start": "2023-01-30",
+            "filed": "2025-02-26",
+            "tag": "InterestPaidNet",
+            "form": "10-K"
+          },
+          "interest_addback": 252000000.0,
+          "interest_addback_note": "cash interest paid",
+          "tax": {
+            "value": 4058000000.0,
+            "end": "2024-01-28",
+            "start": "2023-01-30",
+            "filed": "2026-02-25",
+            "tag": "IncomeTaxExpenseBenefit",
+            "form": "10-K"
+          },
+          "pretax": {
+            "value": 33818000000.0,
+            "end": "2024-01-28",
+            "start": "2023-01-30",
+            "filed": "2026-02-25",
+            "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+            "form": "10-K"
+          },
+          "tax_rate": 0.1199952687917677,
+          "tax_rate_note": "SEC observed tax expense / pretax income (12.0%)",
+          "derived_fcff_usd": 27242761192.264473
+        },
+        {
+          "year_end": "2025-01-26",
+          "cfo": {
+            "value": 64089000000.0,
+            "end": "2025-01-26",
+            "start": "2024-01-29",
+            "filed": "2026-02-25",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "form": "10-K"
+          },
+          "capex": {
+            "value": 3236000000.0,
+            "end": "2025-01-26",
+            "start": "2024-01-29",
+            "filed": "2026-02-25",
+            "tag": "PaymentsToAcquireProductiveAssets",
+            "form": "10-K"
+          },
+          "interest": {
+            "value": 247000000.0,
+            "end": "2025-01-26",
+            "start": "2024-01-29",
+            "filed": "2026-02-25",
+            "tag": "InterestExpenseNonoperating",
+            "form": "10-K"
+          },
+          "cash_interest": {
+            "value": 246000000.0,
+            "end": "2025-01-26",
+            "start": "2024-01-29",
+            "filed": "2025-02-26",
+            "tag": "InterestPaidNet",
+            "form": "10-K"
+          },
+          "interest_addback": 246000000.0,
+          "interest_addback_note": "cash interest paid",
+          "tax": {
+            "value": 11146000000.0,
+            "end": "2025-01-26",
+            "start": "2024-01-29",
+            "filed": "2026-02-25",
+            "tag": "IncomeTaxExpenseBenefit",
+            "form": "10-K"
+          },
+          "pretax": {
+            "value": 84026000000.0,
+            "end": "2025-01-26",
+            "start": "2024-01-29",
+            "filed": "2026-02-25",
+            "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+            "form": "10-K"
+          },
+          "tax_rate": 0.13264941803727417,
+          "tax_rate_note": "SEC observed tax expense / pretax income (13.3%)",
+          "derived_fcff_usd": 61066368243.162834
+        },
+        {
+          "year_end": "2026-01-25",
+          "cfo": {
+            "value": 102718000000.0,
+            "end": "2026-01-25",
+            "start": "2025-01-27",
+            "filed": "2026-02-25",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "form": "10-K"
+          },
+          "capex": {
+            "value": 6042000000.0,
+            "end": "2026-01-25",
+            "start": "2025-01-27",
+            "filed": "2026-02-25",
+            "tag": "PaymentsToAcquireProductiveAssets",
+            "form": "10-K"
+          },
+          "interest": {
+            "value": 259000000.0,
+            "end": "2026-01-25",
+            "start": "2025-01-27",
+            "filed": "2026-02-25",
+            "tag": "InterestExpenseNonoperating",
+            "form": "10-K"
+          },
+          "cash_interest": null,
+          "interest_addback": 259000000.0,
+          "interest_addback_note": "interest expense (proxy; cash interest paid unavailable)",
+          "tax": {
+            "value": 21383000000.0,
+            "end": "2026-01-25",
+            "start": "2025-01-27",
+            "filed": "2026-02-25",
+            "tag": "IncomeTaxExpenseBenefit",
+            "form": "10-K"
+          },
+          "pretax": {
+            "value": 141450000000.0,
+            "end": "2026-01-25",
+            "start": "2025-01-27",
+            "filed": "2026-02-25",
+            "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+            "form": "10-K"
+          },
+          "tax_rate": 0.1511700247437257,
+          "tax_rate_note": "SEC observed tax expense / pretax income (15.1%)",
+          "derived_fcff_usd": 96895846963.59137
+        }
+      ],
+      "shares": {
+        "value": 24100000000.0,
+        "end": "2026-08-21",
+        "filed": "2026-08-26",
+        "form": "10-Q",
+        "tag": "EntityCommonStockSharesOutstanding"
+      },
+      "cash": {
+        "value": 22443000000.0,
+        "end": "2026-07-26",
+        "filed": "2026-08-26",
+        "form": "10-Q",
+        "tag": "CashAndCashEquivalentsAtCarryingValue"
+      },
+      "long_debt": {
+        "value": 32366000000.0,
+        "end": "2026-07-26",
+        "filed": "2026-08-26",
+        "form": "10-Q",
+        "tag": "LongTermDebtNoncurrent"
+      },
+      "short_debt": null,
+      "current_debt": {
+        "value": 1000000000.0,
+        "end": "2026-07-26",
+        "filed": "2026-08-26",
+        "form": "10-Q",
+        "tag": "LongTermDebtCurrent"
+      },
+      "excluded_debt_tags": [
+        {
+          "tag": "CommercialPaper",
+          "status": "stale_zero",
+          "last_end": "2025-01-26",
+          "last_value": 0.0,
+          "value_used": 0.0
+        }
+      ],
+      "finance_lease": null,
+      "lease_excluded": [
+        {
+          "tag": "FinanceLeaseLiability",
+          "status": "absent",
+          "value_used": 0.0
+        }
+      ],
+      "lease_assumptions": [
+        "No finance-lease liability reported at the cash reporting date; treated as zero (disclosed)"
+      ],
+      "debt_reconciliation": {
+        "reference_date": "2026-07-26",
+        "long_term_debt": 32366000000.0,
+        "current_portion_long_term_debt": 1000000000.0,
+        "short_term_borrowings": 0.0,
+        "finance_lease": 0.0,
+        "total_debt": 33366000000.0,
+        "cash_and_equivalents": 22443000000.0,
+        "net_debt": 10923000000.0
+      },
+      "investment_facts": {
+        "short_term_investments": null,
+        "restricted_investments": null,
+        "long_term_investments": null
+      },
+      "excluded_investment_tags": [
+        {
+          "tag": "ShortTermInvestments",
+          "status": "absent",
+          "value_used": 0.0
+        },
+        {
+          "tag": "RestrictedInvestments",
+          "status": "absent",
+          "value_used": 0.0
+        },
+        {
+          "tag": "LongTermInvestments",
+          "status": "absent",
+          "value_used": 0.0
+        }
+      ],
+      "investment_assumptions": [
+        "Short-term investments (ShortTermInvestments) not reported with supported tags; treated as zero",
+        "Restricted investments (RestrictedInvestments) not reported with supported tags; treated as zero",
+        "Long-term investments (LongTermInvestments) not reported with supported tags; treated as zero"
+      ],
+      "disclosure_warnings": [
+        "Short-term borrowings (CommercialPaper) stale: last reported 2025-01-26 = 0; excluded from current period 2026-07-26 and counted as zero (not verified current; possible understatement)",
+        "No finance-lease liability reported at the cash reporting date; treated as zero (disclosed)"
+      ],
+      "method_note": "US-GAAP approximate FCFF = operating cash flow - capex + after-tax interest expense; needs filing-level review"
+    },
+    "market_price": 165.0500030517578,
+    "price_date": "2026-11-23"
+  }
+}
