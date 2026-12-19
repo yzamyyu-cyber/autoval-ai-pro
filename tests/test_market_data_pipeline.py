@@ -50,28 +50,33 @@ class _LivePipeline:
 
     def __enter__(self):
         fx = _fx()
+        self.peer_discovery_patch = patch("autoval.peers.discover_peers", return_value={
+            "method": "test_no_peers", "groups": {}, "excluded": []})
         self.patches = [
             patch("autoval.sec.get_sec_financials", return_value=fx["stock"]),
             patch("autoval.forecast_data.retrieve_history", return_value=fx["history"]),
             patch("autoval.wacc_data.build_company_wacc", return_value=_company_wacc()),
-            patch("autoval.peers.peer_groups", return_value={}),
             patch("autoval.freshness.check_freshness", return_value={"status": "up-to-date"}),
         ]
         if self.fetch is not None:
             self.patches.append(patch("autoval.pipeline.fetch_market", self.fetch))
+        self.peer_discovery = self.peer_discovery_patch.start()
         for p in self.patches:
             p.start()
         return self
 
     def __exit__(self, *exc):
+        self.peer_discovery_patch.stop()
         for p in self.patches:
             p.stop()
 
 
 class PipelineMarketModeTests(unittest.TestCase):
     def test_current_mode_is_genuine(self):
-        with _LivePipeline(fetch=lambda t: _genuine_market()):
+        with _LivePipeline(fetch=lambda t: _genuine_market()) as live:
             result, _ = build_analysis("MSFT", "live", "test@example.com")
+            live.peer_discovery.assert_called_once_with("MSFT", "test@example.com")
+        self.assertIsNone(result["relative"])
         self.assertEqual(result["market_mode"], "current")
         self.assertIsNotNone(result["analysis"]["market_price"])
         self.assertIsNotNone(result["analysis"]["price_date"])

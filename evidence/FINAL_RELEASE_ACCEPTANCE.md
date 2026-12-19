@@ -1,5 +1,7 @@
 # Final Release Acceptance (Phase 8)
 
+> Historical course-project record; not the v1.0.1 community release acceptance. See [current checklist](FINAL_ACCEPTANCE_CHECKLIST.md) and [community reproduction](COMMUNITY_REPRODUCTION.md).
+
 Branch: `release-v1` (forked from `90ac9be`). Zero LLM calls.
 
 ## Task 1 — Final financial acceptance

@@ -1,0 +1,186 @@
+{
+  "project": "AutoVal AI Pro | Educational prototype v1.0.1",
+  "run_utc": "2026-12-17T11:00:56.179135+00:00",
+  "mode": "demo",
+  "company": "Fictional Example Holdings (synthetic data, NOT a real stock)",
+  "ticker": "DEMO",
+  "analysis": {
+    "ticker": "DEMO",
+    "market_price": 145.0,
+    "price_date": "2026-10-30",
+    "financial_asof": "2025-12-31",
+    "scenarios": {
+      "bear": {
+        "growth": 0.00934990547138019,
+        "wacc": 0.11,
+        "terminal_growth": 0.015,
+        "years": 5,
+        "starting_fcff_usd": 10100000000.0,
+        "forecast_fcff_usd": [
+          10194434045.260939,
+          10289751039.91835,
+          10385959239.46562,
+          10483066976.58423,
+          10581082661.865442
+        ],
+        "pv_forecast_fcff_usd": [
+          9184174815.550394,
+          8351392776.494074,
+          7594123882.440233,
+          6905520921.512611,
+          6279357557.981435
+        ],
+        "pv_terminal_value_usd": 67089978119.48584,
+        "terminal_weight_of_ev": 0.6364998412850804,
+        "enterprise_value_usd": 105404548073.46458,
+        "net_debt_usd": 12000000000,
+        "equity_value_usd": 93404548073.46458,
+        "shares": 1000000000,
+        "intrinsic_per_share_usd": 93.40454807346458,
+        "upside_vs_price_pct": -35.583070294162354
+      },
+      "base": {
+        "growth": 0.05934990547138019,
+        "wacc": 0.1,
+        "terminal_growth": 0.02,
+        "years": 5,
+        "starting_fcff_usd": 10100000000.0,
+        "forecast_fcff_usd": [
+          10699434045.26094,
+          11334444444.444445,
+          12007142650.792831,
+          12719765432.098763,
+          13474682308.111956
+        ],
+        "pv_forecast_fcff_usd": [
+          9726758222.96449,
+          9367309458.218548,
+          9021143990.077255,
+          8687770939.210955,
+          8366717566.554664
+        ],
+        "pv_terminal_value_usd": 106675648973.57196,
+        "terminal_weight_of_ev": 0.7025282603010297,
+        "enterprise_value_usd": 151845349150.59787,
+        "net_debt_usd": 12000000000,
+        "equity_value_usd": 139845349150.59787,
+        "shares": 1000000000,
+        "intrinsic_per_share_usd": 139.84534915059788,
+        "upside_vs_price_pct": -3.554931620277324
+      },
+      "bull": {
+        "growth": 0.1093499054713802,
+        "wacc": 0.09,
+        "terminal_growth": 0.025,
+        "years": 5,
+        "starting_fcff_usd": 10100000000.0,
+        "forecast_fcff_usd": [
+          11204434045.26094,
+          12429637848.97054,
+          13788817572.798958,
+          15296623470.94663,
+          16969307801.52594
+        ],
+        "pv_forecast_fcff_usd": [
+          10279297289.23022,
+          10461777501.027302,
+          10647497139.291056,
+          10836513710.990202,
+          11028885743.96908
+        ],
+        "pv_terminal_value_usd": 173917044424.12778,
+        "terminal_weight_of_ev": 0.765577614754481,
+        "enterprise_value_usd": 227171015808.63562,
+        "net_debt_usd": 12000000000,
+        "equity_value_usd": 215171015808.63562,
+        "shares": 1000000000,
+        "intrinsic_per_share_usd": 215.17101580863562,
+        "upside_vs_price_pct": 48.39380400595559
+      }
+    },
+    "assumption_provenance": {
+      "growth": "Clipped CAGR of up to three positive annual FCFF observations, bounded to 2%-10%",
+      "wacc": "Illustrative fixed policy WACC (11%/10%/9%); NOT market-calibrated company WACC",
+      "terminal_growth": "Illustrative policy rates 1.5%, 2.0%, 2.5% respectively"
+    },
+    "bridge": null,
+    "sensitivity": null,
+    "wacc_basis": "illustrative",
+    "shares_outstanding": 1000000000,
+    "diluted_shares": null,
+    "limitations": [
+      "FCFF cash-flow approach is an approximation requiring filing-level review.",
+      "The model assumes constant annual FCFF growth over five years.",
+      "Terminal value can dominate intrinsic value; review sensitivity.",
+      "Filing figures and market quotes may have different as-of dates.",
+      "No automatic buy/sell instruction or live trading is provided."
+    ]
+  },
+  "technical": {
+    "last_session": "2026-10-30",
+    "sma20": 141.26495093289097,
+    "sma50": 142.4436284948188,
+    "sma200": 131.62490359958196,
+    "trend": "uptrend",
+    "latest_signal": "cash_next_bar",
+    "comparison_start": "2026-05-15",
+    "strategy_total_return_pct": 1.7144257897276693,
+    "buyhold_total_return_pct": 10.628956310567418,
+    "cost_bps_per_trade": 10,
+    "method": "SMA20 > SMA50, next-bar long/flat, 10 bps per position change; in-sample only",
+    "warning": "Daily backtest ignores taxes, slippage, bid/ask spread and intraday fills; not a forecast"
+  },
+  "multiples": {
+    "market_enterprise_value_usd": 157000000000.0,
+    "ev_to_ebitda": 8.971428571428572,
+    "price_to_earnings": 13.80952380952381,
+    "note": "Observed ratios, not peer-derived fair values. Peer valuation is a future feature."
+  },
+  "wacc": null,
+  "forecast_history": null,
+  "forecast_basis": "constant_growth",
+  "relative": null,
+  "provenance": {
+    "financials": {
+      "provider": "Synthetic classroom example, manually constructed",
+      "url": null,
+      "method_note": "This example demonstrates calculations but is NOT a real valuation.",
+      "disclosure_warnings": [
+        "All figures are hypothetical and should never be represented as public market data."
+      ]
+    },
+    "market": {
+      "provider": "Synthetic deterministic series",
+      "realtime": false,
+      "price_basis": "Illustrative reference price in demo_company.json",
+      "backtest_basis": "Synthetic generated prices"
+    }
+  },
+  "market_mode": "missing",
+  "illustrative_market_price": null,
+  "limitations": [
+    "FCFF cash-flow approach is an approximation requiring filing-level review.",
+    "The model assumes constant annual FCFF growth over five years.",
+    "Terminal value can dominate intrinsic value; review sensitivity.",
+    "Filing figures and market quotes may have different as-of dates.",
+    "No automatic buy/sell instruction or live trading is provided.",
+    "Observed P/E and EV/EBITDA are not peer-based fair value estimates.",
+    "Technical backtest is in-sample; past returns do not predict future performance.",
+    "Prototype has not been validated for all issuers or publicly deployed."
+  ],
+  "valuation_basis": "annual",
+  "valuation_basis_asof": "2025-12-31",
+  "valuation_date": "2025-12-31",
+  "quality": {
+    "state": "available",
+    "reasons": [],
+    "data_quality": [],
+    "model_suitability": [],
+    "unsuitability": []
+  },
+  "evidence": [],
+  "wacc_basis": "unavailable",
+  "freshness": {
+    "status": "offline"
+  }
+}

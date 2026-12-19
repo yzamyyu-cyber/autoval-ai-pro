@@ -1,5 +1,7 @@
 # No-API release candidate verification
 
+> Historical course-project record; not the v1.0.1 community release acceptance. See [current checklist](FINAL_ACCEPTANCE_CHECKLIST.md) and [community reproduction](COMMUNITY_REPRODUCTION.md).
+
 Source baseline: uploaded Git archive `665f6143489f3817f828ff05c3917f7933852348`. This is a local patch, not a new public Git commit. Software version is unchanged (0.1.0); academic report version is 1.0.0.
 
 ## Executed checks

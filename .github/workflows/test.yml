@@ -17,9 +17,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
       - name: Verify complete offline numerical matrix
-        run: python evidence/batch_verify.py
+        run: python evidence/offline_run.py evidence/batch_verify.py
       - name: Run tests
-        run: python -m pytest -o addopts='' -q
+        run: python evidence/offline_run.py -m pytest -o addopts='' -q
         # Deterministic: unit + AppTest integration + independent-reference tests use
         # synthetic/mocked/sanitized inputs. No SEC_USER_AGENT, no live network, no paid APIs.
 
