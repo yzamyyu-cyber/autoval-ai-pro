@@ -206,9 +206,13 @@ class AgentTests(unittest.TestCase):
     def test_llm_failure_stays_unresolved(self):
         def boom(messages):
             raise RuntimeError("LLM down")
-        with patch("autoval.reconciliation.agent.retrieve.company_facts") as cf:
+        with (
+            patch("autoval.reconciliation.agent.retrieve.company_facts") as cf,
+            patch("autoval.reconciliation.agent.retrieve.latest_periodic", return_value=None) as latest,
+        ):
             cf.return_value = (80424, "PG", _facts(["LongTermDebtNoncurrent"]))
             p = investigate(_extraction(), "test@example.com", chat_fn=boom)
+            latest.assert_called_once_with(80424, "test@example.com")
         self.assertEqual(p["approval_status"], "unresolved")
         self.assertIn("error", p["deterministic_validation"])
 
