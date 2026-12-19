@@ -5,6 +5,8 @@ description: Run and independently verify a ticker-only U.S. equity valuation �
 
 # AutoVal Equity Research — Regular WorkSwarm Skill
 
+**Required AutoVal software version: 1.0.1** (proposed release tag `v1.0.1`; see release acceptance). This Skill is not a standalone Python application.
+
 ## Overview
 
 A reproducible, ticker-only equity-research pipeline for U.S.-listed **nonfinancial** SEC
@@ -27,8 +29,7 @@ is deterministic Python; the model must not invent figures.
 5. **Relative valuation** — GAAP trailing P/E and EV/EBITDA peer comparison (median/P25/P75
    and implied price ranges) for configured peer groups.
 6. **Technical indicators** — SMA 20/50/200 and a next-bar SMA-cross backtest vs buy-and-hold.
-7. **Independent verification** — `verify_output.py` recomputes the DCF with `Decimal`
-   arithmetic; `pytest`/`unittest` regression suite.
+7. **Independent verification** — `verify_output.py` checks the saved five-year DCF with Decimal arithmetic; `evidence/batch_verify.py` checks the independent 91-comparison fixture matrix including WACC and multi-stage DCF.
 8. **Reverse DCF** — `reverse_dcf.py` uses a saved `analysis.json` to solve for the constant
    FCFF growth from year 2 onward that matches a share price under the original base assumptions.
 9. **Valuation quality** — `autoval/quality.py` classifies each result as
@@ -48,8 +49,7 @@ is deterministic Python; the model must not invent figures.
 
 ## Inputs
 
-- **Project root** — the folder containing `run_analysis.py` / `verify_output.py` (the
-  Skill directory is a subfolder of it). No hardcoded absolute paths.
+- **Project root** — absolute path on the WorkSwarm host to the complete v1.0.1 repository, containing `run_analysis.py`, `verify_output.py`, `autoval/`, `examples/` and `evidence/`. Ask the user if unknown; never infer it from the imported Skill folder.
 - **Mode/ticker** — `--mode demo --ticker DEMO` (synthetic self-check) or
   `--mode live --ticker <TICKER>`.
 - **`SEC_USER_AGENT`** (live, required) — a descriptive app name + real contact email;
@@ -60,23 +60,59 @@ is deterministic Python; the model must not invent figures.
 - **Peer mapping** (optional, config) — `autoval/peers.py` maps an industry to candidate
   peer groups; other tickers default to no peers (see Failure handling).
 
-## Invocation
+## Installation and project root
+
+1. On the host that executes WorkSwarm terminal commands, clone the tagged release
+   (after publication) and install dependencies into an isolated environment:
 
 ```bash
-# offline self-check (synthetic; never mix with live)
-.venv/bin/python run_analysis.py --mode demo --ticker DEMO --output outputs/demo_run
-
-# live ticker
-export SEC_USER_AGENT="AutoValStudentResearch you@example.edu"
-.venv/bin/python run_analysis.py --mode live --ticker TICKER --output outputs/<ticker>_live
-
-# verify + tests
-.venv/bin/python verify_output.py --analysis outputs/<ticker>_live/analysis.json
-.venv/bin/python -m unittest discover -s tests -v
-
-# reverse DCF on the offline case above (optional --price overrides the saved reference)
-.venv/bin/python reverse_dcf.py --analysis outputs/demo_run/analysis.json --output outputs/demo_run/reverse_dcf.json
+git clone --branch v1.0.1 --depth 1 https://github.com/yzamyyu-cyber/autoval-ai-pro.git autoval-ai-pro-v1.0.1
+cd autoval-ai-pro-v1.0.1
+export AUTOVAL_PROJECT_ROOT="$(pwd -P)"
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -c 'import autoval; assert autoval.__version__ == "1.0.1"; print(autoval.__version__)'
+git rev-parse HEAD
 ```
+
+2. In WorkSwarm's Skills page import the regular Skill directory at
+   `$AUTOVAL_PROJECT_ROOT/skills/autoval-equity-research` (or extract this Skill's ZIP and
+   import its `autoval-equity-research` directory). Confirm the installed Skill is enabled.
+   The full repository must remain accessible separately. The installed Skill directory
+   itself does not contain the valuation scripts.
+3. Start a new conversation, supply the actual absolute project-root path, and request the
+   offline example. If the shell does not inherit the environment variable, set it explicitly
+   to that user-confirmed path. Never run relative commands from the Skill installation path.
+   Windows users should substitute `.venv\Scripts\python.exe` for the interpreter and use
+   their corresponding shell syntax.
+
+## Invocation
+
+From the confirmed project root, validate the version before executing:
+
+```bash
+cd "$AUTOVAL_PROJECT_ROOT"
+.venv/bin/python -c 'import autoval; assert autoval.__version__ == "1.0.1"'
+git rev-parse HEAD
+
+# Offline synthetic example and independent check (no paid API or live data).
+.venv/bin/python evidence/offline_run.py run_analysis.py --mode demo --ticker DEMO --output outputs/workswarm_v101
+.venv/bin/python evidence/offline_run.py verify_output.py --analysis outputs/workswarm_v101/analysis.json
+.venv/bin/python evidence/offline_run.py evidence/batch_verify.py
+
+# Optional regression suite and reverse DCF
+.venv/bin/python evidence/offline_run.py -m pytest -o addopts='' -q
+.venv/bin/python evidence/offline_run.py reverse_dcf.py --analysis outputs/workswarm_v101/analysis.json --output outputs/workswarm_v101/reverse_dcf.json
+
+# Live ticker only if explicitly requested; provider access and SEC contact are required.
+export SEC_USER_AGENT="AutoValStudentResearch you@example.edu"
+.venv/bin/python run_analysis.py --mode live --ticker TICKER --output outputs/ticker_live
+.venv/bin/python verify_output.py --analysis outputs/ticker_live/analysis.json
+```
+
+Use a new output directory for each reproduction. Do not report expected values as actual
+until the commands complete and files have been inspected. Do not switch to live mode
+if the offline example fails. Do not perform live LLM calls for the offline reproduction.
 
 ## Outputs (per run)
 
@@ -86,9 +122,7 @@ export SEC_USER_AGENT="AutoValStudentResearch you@example.edu"
 
 ## Dependencies
 
-`requirements.txt` (streamlit, pandas, numpy, requests, yfinance, pytest). Two soft
-dependencies are also used and degrade gracefully if absent: `beautifulsoup4` (Damodaran
-ERP parsing) and a market-data connection for prices/beta. Python 3.11+.
+`requirements.txt` (streamlit, pandas, numpy, requests, yfinance, pytest). Install all declared requirements (including beautifulsoup4, altair, python-dotenv, openpyxl and reportlab). Live prices, SEC data and beta require provider network access; offline demonstration does not. Python 3.11+.
 
 ## Failure handling (per component — never blocks the core)
 
@@ -107,13 +141,15 @@ ERP parsing) and a market-data connection for prices/beta. Python 3.11+.
   For the synthetic $145 case, expect about 6.98% annual FCFF growth and less than
   $0.01 per share of repricing error. If the tool rejects a target, record the reported
   limitation with the input that produced it.
-- Regression suite: `unittest discover -s tests` (covers finance, SEC, forecast, WACC,
-  relative-valuation, multi-stage DCF and report logic). 196 tests at the time of writing.
+- Candidate regression suite: 379 passed + 32 subtests passed; 91/91 independent fixture comparisons; offline demo and CLI verifier passed (Python 3.12, fresh Linux virtual environment). Peer-discovery calls are mocked; the Python-level offline guard records attempted external socket/DNS access. Full tagged release and imported WorkSwarm execution are separate checks.
 - Open the actual files; a bare "done" message does not count as evidence.
 
 ## Limitations
 
 - U.S. nonfinancial SEC filers only (banks/insurers need different methods).
+- The synthetic demo verifies numerical consistency, not market accuracy. The historical
+  later holdout did not achieve full recovery in any of the three debt-blocked cases.
+  No new live-data or AI-recovery result is claimed for this release candidate.
 - Driver assumptions are trailing-3-year rules + a 21% normalized-tax baseline — not
   forward guidance.
 - Small peer samples make quartiles coarse; P/E is more reliable than EV/EBITDA (debt and
@@ -135,8 +171,9 @@ therefore **not** added again to enterprise value.
 
 ## Reuse evidence
 
-After import, run a fresh ticker + fresh output folder in a new conversation, record the
-exact invocation/versions, saved files, independent check and a screenshot; attribute
-self-reproduction honestly. A worked example is `outputs/hd_fresh_skill/` (Home Depot, a
-non-software industry whose capex/debt tags differ from MSFT — see its `RECORD.md`).
-Refer to `references/methodology.md`.
+After import, run the offline DEMO in a fresh output folder in a new conversation. Record
+the tag, exact commit, WorkSwarm version, Python and dependency versions, actual commands,
+exit statuses, saved files, verifier results and screenshots. The earlier Home Depot
+run in repository `submission/WORKSWARM_EVIDENCE.md` is historical only.
+Follow `evidence/COMMUNITY_REPRODUCTION.md` in the full repository and the local
+`references/methodology.md`.

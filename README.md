@@ -1,5 +1,7 @@
 # AutoVal AI Pro
 
+**Software version: 1.0.1** (community release candidate; see the [acceptance checklist](evidence/FINAL_ACCEPTANCE_CHECKLIST.md) for publication and execution status).
+
 A ticker-only, automated U.S. equity-valuation research tool. Enter a stock ticker; the
 pipeline retrieves SEC filings and market data, then produces a transparent, multi-method
 valuation with source dates and assumptions kept visible. Built as a final project for a
@@ -8,14 +10,35 @@ valuation with source dates and assumptions kept visible. Built as a final proje
 > ⚠️ Educational research prototype. Prices are delayed (never real-time) and the results
 > are **not** investment advice. No trading is performed.
 
+## Install the matching repository and Skill
+
+Use the full **v1.0.1** repository release (once published), not just the Skill folder or the older
+v1.0.0 release. The Skill is a regular WorkSwarm Skill that invokes external Python scripts.
+
+```bash
+git clone --branch v1.0.1 --depth 1 https://github.com/yzamyyu-cyber/autoval-ai-pro.git autoval-ai-pro-v1.0.1
+cd autoval-ai-pro-v1.0.1
+export AUTOVAL_PROJECT_ROOT="$(pwd -P)"
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -c 'import autoval; print(autoval.__version__)'
+git rev-parse HEAD
+```
+
+The expected software version is `1.0.1`. Record the commit printed by Git. On Windows use
+`.venv\Scripts\python.exe` instead of `.venv/bin/python`.
+Import the directory `$AUTOVAL_PROJECT_ROOT/skills/autoval-equity-research` in WorkSwarm
+(Skills → Import local skill). It must be a path on the WorkSwarm server/host, not merely
+on the browser computer. In a new conversation provide the absolute project root, because
+an imported Skill copy is not the full repository. Every invocation must first change to
+that root. See [Skill instructions](skills/autoval-equity-research/SKILL.md)
+and [clean reproduction](evidence/COMMUNITY_REPRODUCTION.md).
+
 ## Run the research workspace
 
 ```bash
-cd autoval-ai-pro
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
+cd "$AUTOVAL_PROJECT_ROOT"
+.venv/bin/python -m streamlit run app.py
 ```
 
 On Windows, use `.venv\Scripts\activate` in Command Prompt to activate the environment.
@@ -154,27 +177,30 @@ out-of-range target prices. The growth result is conditional on these model assu
 ## Verification & tests
 
 ```bash
-python verify_output.py --analysis outputs/<ticker>_live/analysis.json
-python -m unittest discover -s tests -v
+.venv/bin/python evidence/offline_run.py run_analysis.py --mode demo --ticker DEMO --output outputs/demo_run
+.venv/bin/python evidence/offline_run.py verify_output.py --analysis outputs/demo_run/analysis.json
+.venv/bin/python evidence/offline_run.py evidence/batch_verify.py
+.venv/bin/python evidence/offline_run.py -m pytest -o addopts='' -q
 ```
 
-`verify_output.py` recomputes each DCF with `Decimal` arithmetic and compares the result
-against the $0.01/share tolerance (both the five-year DCF and the multi-stage DCF). The
-suite uses synthetic or mocked inputs and runs from a clean clone without historical
-output files, live data, or an SEC contact. At the time of writing the full suite is
-**367 tests + 32 subtests** were reported for the uploaded baseline `665f614`.
-The subsequent no-API release candidate adds targeted checks; the complete suite must be
-rerun before publication. See [release acceptance](evidence/FINAL_ACCEPTANCE_CHECKLIST.md).
+The CLI verifier independently recomputes the three five-year DCF values from the saved
+FCFF stream or constant-growth inputs using Decimal arithmetic and checks scenario order
+and a $0.01/share tolerance. The separate portable fixture verifier independently checks
+the full 91-comparison WACC and five-year/multi-stage DCF matrix, failing if any
+required comparison is missing, invalid or failed.
 
-The portable fixture-based verification is independent of live data and paid APIs:
+The deterministic regression suite mocks live providers (including peer discovery);
+the offline wrapper rejects external Python socket/DNS attempts, including attempts caught
+by application fallback logic. It permits loopback; it is not a native-code network firewall.
+**Candidate test results:** 379 passed + 32 subtests passed; 91/91 independent fixture comparisons; offline demo and CLI verifier passed (Python 3.12, fresh Linux virtual environment). Actual results are recorded in the
+[acceptance checklist](evidence/FINAL_ACCEPTANCE_CHECKLIST.md) and
+[reproduction record](evidence/COMMUNITY_REPRODUCTION.md). Published-tag reproduction and
+fresh WorkSwarm import/execution require separate evidence.
 
-```bash
-python3 evidence/batch_verify.py
-```
-
-It requires the complete 91-comparison matrix and returns nonzero if any check is missing,
-invalid or failed. The source software version remains `0.1.0`; `1.0.0` is the academic report
-version, not a claim of a separately tagged software release.
+For a clean tagged checkout run `bash evidence/reproduce_release.sh`; it creates an isolated
+environment, installs the declared requirements and logs the commit, OS, dependency versions,
+commands and results. No paid LLM calls or live market/SEC requests are needed. Historical course
+evaluations are not new release test results.
 
 ## AI agent features (optional; offline demo works without them)
 

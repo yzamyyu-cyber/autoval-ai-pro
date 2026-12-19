@@ -5,6 +5,7 @@ import json
 import os
 import numpy as np
 import pandas as pd
+from . import __version__
 from .finance import analyze_valuation, observed_multiples
 from .technical import analyze_technical
 from .sec import get_sec_financials
@@ -138,7 +139,7 @@ def build_analysis(ticker: str = "DEMO", mode: str = "demo", user_agent: str = "
     if mode == "live" and not (wacc_block or {}).get("available"):
         extra_limitations.insert(0, "Company-specific WACC unavailable; intrinsic values use the illustrative (non-company-specific) WACC and are not presented as a company-specific valuation.")
     result = {
-        "project": "AutoVal AI Pro | Educational prototype v0.1.0",
+        "project": f"AutoVal AI Pro | Educational prototype v{__version__}",
         "run_utc": datetime.now(timezone.utc).isoformat(),
         "mode": mode,
         "company": stock["company"], "ticker": ticker,

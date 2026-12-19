@@ -6,6 +6,7 @@ live network. Produces a complete `build_analysis`-shaped result so the full Str
 can be exercised deterministically for each ticker.
 """
 from __future__ import annotations
+from autoval import __version__
 import json
 import os
 
@@ -80,7 +81,7 @@ def build_from_fixture(ticker: str, market_mode: str = "current"):
     wacc_basis = "company-specific" if market_mode in ("current", "saved") else \
         ("illustrative" if market_mode == "illustrative" else "unavailable")
     result = {
-        "project": "AutoVal AI Pro | Educational prototype v0.1.0",
+        "project": f"AutoVal AI Pro | Educational prototype v{__version__}",
         "run_utc": "2026-11-24T00:00:00+00:00",
         "mode": "live",
         "company": stock["company"], "ticker": ticker,

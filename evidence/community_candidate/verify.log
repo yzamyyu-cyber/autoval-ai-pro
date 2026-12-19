@@ -1,0 +1,33 @@
+{
+  "verification_path": "outputs/candidate-reproduction/demo/verification.json",
+  "passed": true,
+  "independent_method": "Decimal arithmetic recomputation of forecast stream and perpetuity, not engine call",
+  "scenario_order_pass": true,
+  "checks": [
+    {
+      "case": "bear",
+      "independent_intrinsic_usd": 93.404548,
+      "engine_intrinsic_usd": 93.404548,
+      "abs_difference_usd": 5.684341886080802e-14,
+      "tolerance_usd": 0.01,
+      "pass": true
+    },
+    {
+      "case": "base",
+      "independent_intrinsic_usd": 139.845349,
+      "engine_intrinsic_usd": 139.845349,
+      "abs_difference_usd": 2.842170943040401e-14,
+      "tolerance_usd": 0.01,
+      "pass": true
+    },
+    {
+      "case": "bull",
+      "independent_intrinsic_usd": 215.171016,
+      "engine_intrinsic_usd": 215.171016,
+      "abs_difference_usd": 1.1368683772161603e-13,
+      "tolerance_usd": 0.01,
+      "pass": true
+    }
+  ]
+}
+Offline network guard: 0 external Python socket/DNS attempts

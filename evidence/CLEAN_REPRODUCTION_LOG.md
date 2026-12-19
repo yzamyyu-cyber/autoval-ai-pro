@@ -1,5 +1,7 @@
 # Clean Reproduction Log
 
+> Historical course-project record; not the v1.0.1 community release acceptance. See [current checklist](FINAL_ACCEPTANCE_CHECKLIST.md) and [community reproduction](COMMUNITY_REPRODUCTION.md).
+
 Historical WorkSwarm local archive test (checkpoint `72e2aac`); not a confirmed public commit. The uploaded source baseline is `665f614`. Software version `0.1.0`.
 
 ## Offline numerical verification from a clean ZIP extraction

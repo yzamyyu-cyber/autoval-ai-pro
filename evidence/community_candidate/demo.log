@@ -1,0 +1,16 @@
+{
+  "ticker": "DEMO",
+  "mode": "demo",
+  "market_price": 145.0,
+  "scenarios": {
+    "bear": 93.4,
+    "base": 139.85,
+    "bull": 215.17
+  },
+  "saved_files": {
+    "analysis": "outputs/candidate-reproduction/demo/analysis.json",
+    "technical": "outputs/candidate-reproduction/demo/technical.csv",
+    "summary": "outputs/candidate-reproduction/demo/summary.md"
+  }
+}
+Offline network guard: 0 external Python socket/DNS attempts

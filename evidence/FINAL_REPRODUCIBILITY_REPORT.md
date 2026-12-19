@@ -1,5 +1,7 @@
 # Final Reproducibility Report
 
+> Historical course-project record; not the v1.0.1 community release acceptance. See [current checklist](FINAL_ACCEPTANCE_CHECKLIST.md) and [community reproduction](COMMUNITY_REPRODUCTION.md).
+
 ## Uploaded baseline and release candidate
 
 - **Uploaded baseline**: `665f6143489f3817f828ff05c3917f7933852348` (archive metadata). Subsequent no-API changes are uncommitted in the candidate; no new public SHA is claimed.
